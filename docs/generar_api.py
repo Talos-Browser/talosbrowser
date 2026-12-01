@@ -1,7 +1,7 @@
 """Genera la referencia de API (HTML) de ``talos`` con ``pdoc`` desde el código y sus docstrings.
 
 La salida NO se versiona: por defecto va a ``docs/api/`` (ignorada por git) y se regenera cuando se quiera.
-Necesita el extra ``[docs]`` (``pip install "talosbrowser[docs] @ git+https://github.com/talos-browser/talosbrowser"``); sin ``pdoc`` sale con 2 y lo dice.
+Necesita el extra ``[docs]`` (``pip install "talosbrowser[docs]"``); sin ``pdoc`` sale con 2 y lo dice.
 
     python docs/generar_api.py                  # docs/api/index.html, talos.html, talos/...
     python docs/generar_api.py --salida /ruta   # otra carpeta
@@ -27,7 +27,7 @@ def pdoc_disponible() -> bool:
 def generar(salida: Path = SALIDA_POR_DEFECTO) -> Path:
     """Escribe el HTML en ``salida`` y devuelve su ``index.html``. ``RuntimeError`` si no hay ``pdoc`` o falla."""
     if not pdoc_disponible():
-        raise RuntimeError('falta pdoc: pip install "talosbrowser[docs] @ git+https://github.com/talos-browser/talosbrowser"')
+        raise RuntimeError('falta pdoc: pip install "talosbrowser[docs]"')
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
     # Se importa el ``talos`` de ESTE árbol (no uno instalado en otro sitio) y se corre en un proceso aparte para
@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="carpeta de salida (por defecto docs/api, ignorada por git)")
     args = ap.parse_args(argv)
     if not pdoc_disponible():
-        print('falta pdoc: pip install "talosbrowser[docs] @ git+https://github.com/talos-browser/talosbrowser"', file=sys.stderr)
+        print('falta pdoc: pip install "talosbrowser[docs]"', file=sys.stderr)
         return 2
     try:
         indice = generar(args.salida)

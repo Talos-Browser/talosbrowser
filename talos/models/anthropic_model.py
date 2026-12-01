@@ -90,7 +90,7 @@ class AnthropicModel:
             try:
                 import anthropic
             except ImportError as exc:
-                raise ImportError("Falta el extra de Claude:  pip install 'talosbrowser[anthropic] @ git+https://github.com/talos-browser/talosbrowser'") from exc
+                raise ImportError("Falta el extra de Claude:  pip install 'talosbrowser[anthropic]'") from exc
             kw = {k: v for k, v in (("api_key", api_key), ("base_url", base_url)) if v}
             client = anthropic.Anthropic(**kw)             # sin clave, el SDK la resuelve del entorno
         self._client = client

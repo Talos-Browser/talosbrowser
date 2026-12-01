@@ -60,7 +60,7 @@ Casi todo es opt-in, y apagado se comporta como antes de que la opción existier
 ## Instalación
 
 ```bash
-pip install "talosbrowser[fast,read] @ git+https://github.com/talos-browser/talosbrowser"
+pip install "talosbrowser[fast,read]"
 playwright install chromium        # una vez; solo hace falta para las rutas con navegador (recetas, páginas armadas por JS)
 ```
 
@@ -71,8 +71,7 @@ compatible con OpenAI), `[anthropic]`, `[ocr]`, `[detector]`, `[service]`, `[pdf
 `pip` falla por una ruta larga de Playwright.
 
 **OCR para PDF escaneados.** Talos acepta cualquier OCR por el parámetro `ocr=`. Para usar [LegereOCR](https://github.com/legere-ocr-full/legereocr)
-(del mismo autor, Apache-2.0), instálalo desde su repositorio, porque no está en PyPI:
-`pip install "git+https://github.com/legere-ocr-full/legereocr"`, y después `Talos(ocr=LegereOcr())` (`from talos import LegereOcr`).
+(del mismo autor, Apache-2.0), instálalo con `pip install legereocr`, y después `Talos(ocr=LegereOcr())` (`from talos import LegereOcr`).
 `talos.ocr_legere.default_ocr()` devuelve `None` si no está instalado.
 
 ## Inicio rápido

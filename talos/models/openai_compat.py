@@ -85,7 +85,7 @@ class OpenAICompatModel:
                  captcha_reasoning_effort: str | None = "none",
                  extract_max_tokens: int | None = None, extract_reasoning_effort: str | None = "none"):
         if OpenAI is None:
-            raise ImportError("Falta el extra de visión:  pip install 'talosbrowser[vision] @ git+https://github.com/talos-browser/talosbrowser'")
+            raise ImportError("Falta el extra de visión:  pip install 'talosbrowser[vision]'")
         self.model = model
         self.temperature = temperature
         self.captcha_max_tokens = captcha_max_tokens

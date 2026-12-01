@@ -22,7 +22,7 @@ Seguridad (por diseño, no por convención):
   Playwright síncrono queda atado a su hilo y un driver compartido (``reuse_driver``) no se multiplica por hilo.
 * **Nunca cookies.** Los resultados llevan datos, la ruta y el sha256 de la evidencia; no se devuelve estado de sesión.
 
-El SDK oficial ``mcp`` (MIT) es un extra opcional (``pip install "talosbrowser[mcp] @ git+https://github.com/talos-browser/talosbrowser"``) y se importa de forma perezosa.
+El SDK oficial ``mcp`` (MIT) es un extra opcional (``pip install "talosbrowser[mcp]"``) y se importa de forma perezosa.
 """
 from __future__ import annotations
 

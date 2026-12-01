@@ -39,7 +39,7 @@ SECRET_HEADERS = ("cookie", "set-cookie", "authorization", "proxy-authorization"
 REDACTED = "[censurado por Talos]"
 _DECODIFICADAS = ("content-encoding", "transfer-encoding")
 _CURL_VERSION = {1: "HTTP/1.0", 2: "HTTP/1.1", 3: "HTTP/2", 4: "HTTP/2", 5: "HTTP/2", 30: "HTTP/3", 31: "HTTP/3"}
-_INSTALAR = "pip install 'talosbrowser[warc] @ git+https://github.com/talos-browser/talosbrowser'  (warcio)"
+_INSTALAR = "pip install 'talosbrowser[warc]'  (warcio)"
 
 
 class WarcUnavailableError(TalosError, RuntimeError):

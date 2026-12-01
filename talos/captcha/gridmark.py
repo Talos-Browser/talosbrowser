@@ -139,7 +139,7 @@ def mark_grid(png: bytes, rows: int, cols: int) -> bytes:
     output salvo la fuente disponible). El orden de numeración es ROW-MAJOR (igual que ``cell_boxes``).
     """
     if Image is None:  # pragma: no cover
-        raise RuntimeError("Falta Pillow: pip install 'talosbrowser[vision] @ git+https://github.com/talos-browser/talosbrowser'")
+        raise RuntimeError("Falta Pillow: pip install 'talosbrowser[vision]'")
     base = Image.open(io.BytesIO(png)).convert("RGBA")
     w, h = base.size
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -176,7 +176,7 @@ def compose_with_reference(grid_png: bytes, ref_png: bytes) -> bytes:
     dominar la composición) y se centra sobre fondo blanco. Función pura.
     """
     if Image is None:  # pragma: no cover
-        raise RuntimeError("Falta Pillow: pip install 'talosbrowser[vision] @ git+https://github.com/talos-browser/talosbrowser'")
+        raise RuntimeError("Falta Pillow: pip install 'talosbrowser[vision]'")
     grid = Image.open(io.BytesIO(grid_png)).convert("RGB")
     ref = Image.open(io.BytesIO(ref_png)).convert("RGB")
     W = grid.width

@@ -72,7 +72,7 @@ def _sin_motores() -> bool:
     return _trafilatura() is None and _markdownify() is None and _selectolax() is None
 
 
-_HINT_SIN_MOTORES = ("no hay conversor de HTML a markdown instalado: pip install \"talosbrowser[read,fast] @ git+https://github.com/talos-browser/talosbrowser\"")
+_HINT_SIN_MOTORES = ("no hay conversor de HTML a markdown instalado: pip install \"talosbrowser[read,fast]\"")
 
 
 def _is_empty(text: Optional[str]) -> bool:

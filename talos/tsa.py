@@ -27,7 +27,7 @@ MIN_VERSION = (1, 0, 6)                 # CVE-2026-33753 corregido en 1.0.6
 CONTENT_TYPE_QUERY = "application/timestamp-query"
 SHA256_OID = "2.16.840.1.101.3.4.2.1"
 _MAX_TSR_BYTES = 256 * 1024             # una respuesta TSA real pesa 1-8 KB; más que esto no se acepta
-_INSTALAR = "pip install 'talosbrowser[tsa] @ git+https://github.com/talos-browser/talosbrowser'  (rfc3161-client>=1.0.6)"
+_INSTALAR = "pip install 'talosbrowser[tsa]'  (rfc3161-client>=1.0.6)"
 
 
 class TimestampError(ProvenanceError):

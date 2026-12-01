@@ -61,7 +61,7 @@ Almost everything is opt-in, and "off" behaves exactly as before the option exis
 ## Install
 
 ```bash
-pip install "talosbrowser[fast,read] @ git+https://github.com/talos-browser/talosbrowser"
+pip install "talosbrowser[fast,read]"
 playwright install chromium        # once; needed only for browser routes (recipes, JS-built pages)
 ```
 
@@ -72,8 +72,7 @@ returns `empty=True` and `meta["hint"]` says what to install. On Windows, create
 (e.g. `C:\envs\talos`) if `pip` fails on a long Playwright path.
 
 **OCR for scanned PDFs.** Talos takes any OCR through the `ocr=` seam. To use [LegereOCR](https://github.com/legere-ocr-full/legereocr)
-(same author, Apache-2.0), install it from its repository, because it is not on PyPI:
-`pip install "git+https://github.com/legere-ocr-full/legereocr"`, and then `Talos(ocr=LegereOcr())` (`from talos import LegereOcr`).
+(same author, Apache-2.0), install it with `pip install legereocr`, and then `Talos(ocr=LegereOcr())` (`from talos import LegereOcr`).
 `talos.ocr_legere.default_ocr()` returns `None` when it is not installed.
 
 ## Quick start

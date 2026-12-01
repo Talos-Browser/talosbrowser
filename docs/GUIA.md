@@ -16,7 +16,7 @@ encendido, y cómo apagarlo, está en [su tabla](opciones.md#encendido-por-defec
 ## Empezar (sin navegador, en un minuto)
 
 ```bash
-pip install "talosbrowser[fast,read] @ git+https://github.com/talos-browser/talosbrowser"   # otras formas: ver «Instalación»
+pip install "talosbrowser[fast,read]"   # otras formas: ver «Instalación»
 ```
 
 ```python
@@ -75,7 +75,7 @@ Extras opcionales: `[vision]` (modelo de visión/extracción), `[ocr]`, `[servic
 `[mcp]` (servidor MCP, ver «Servidor MCP»), `[tsa]` (sello de tiempo RFC 3161, `rfc3161-client>=1.0.6`),
 `[warc]` (WARC del intercambio HTTP, `warcio`) y `[otel]` (spans OpenTelemetry, solo `opentelemetry-api`).
 Ejemplo: `pip install "talosbrowser-0.2.0-py3-none-any.whl[vision,fast]"`.
-Referencia de API (clases y métodos, generada del código): `pip install "talosbrowser[docs] @ git+https://github.com/talos-browser/talosbrowser"` y `python docs/generar_api.py` la escribe en `docs/api/` (ignorada por git; ~8 s, ~5 MB).
+Referencia de API (clases y métodos, generada del código): `pip install "talosbrowser[docs]"` y `python docs/generar_api.py` la escribe en `docs/api/` (ignorada por git; ~8 s, ~5 MB).
 
 En Windows, si `pip install` falla con `OSError: [Errno 2] No such file or directory` sobre un archivo de
 `playwright\driver\package\...`, la ruta del venv es demasiado larga (el paquete de Playwright trae rutas hondas; medido
@@ -95,8 +95,8 @@ playwright install chromium
 > pesos que el detector descarga junto al paquete (`talos/captcha/_weights/`) quedan fuera del wheel y del `.tar.gz`;
 > antes se colaban si se construía en una carpeta donde ya se habían bajado (`tests/test_py_typed.py`).
 >
-> **OCR con LegereOCR.** No es un extra: `legereocr` no está en PyPI, así que se instala desde su repositorio
-> (`pip install "git+https://github.com/legere-ocr-full/legereocr"`) y se usa con `Talos(ocr=LegereOcr())`.
+> **OCR con LegereOCR.** No es un extra: se instala aparte
+> (`pip install legereocr`) y se usa con `Talos(ocr=LegereOcr())`.
 
 ### Plataformas
 
@@ -451,7 +451,7 @@ mandarlo).
 `OpenAICompatModel`): enrutador de recetas 98,3–100 % de aciertos en los pedidos resolubles y `explore` con
 `observation="indexed"` 27 de 27 recetas buenas con cada uno (100 % [88-100]) en los 9 portales sintéticos (ver las
 secciones de abajo; con esas cifras ninguno de los dos es mejor de forma medible). Quien quiera pagar más al ARMAR
-recetas puede usar Claude con `AnthropicModel` (`pip install 'talosbrowser[anthropic] @ git+https://github.com/talos-browser/talosbrowser'`; por defecto `claude-opus-5-5`,
+recetas puede usar Claude con `AnthropicModel` (`pip install 'talosbrowser[anthropic]'`; por defecto `claude-opus-5-5`,
 `effort="low"`: en Opus 5.5 el razonamiento no se puede apagar, solo graduar; nunca manda `temperature` ni `thinking`;
 la salida estructurada va por `output_config.format`; un rechazo o un corte por `max_tokens` es una excepción, no un
 dato). **`AnthropicModel` está probado con un cliente falso y contra el SDK real sin red (la forma de la petición y la

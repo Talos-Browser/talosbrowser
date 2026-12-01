@@ -42,7 +42,7 @@ def activar(habilitado: bool):
     except ImportError:
         if not _avisado:
             _avisado = True
-            log.warning("Config.otel=True pero falta opentelemetry-api (pip install 'talosbrowser[otel] @ git+https://github.com/talos-browser/talosbrowser'): sin spans")
+            log.warning("Config.otel=True pero falta opentelemetry-api (pip install 'talosbrowser[otel]'): sin spans")
         yield
         return
     token = _estado.set((trace.get_tracer("talos"), trace))

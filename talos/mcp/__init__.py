@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 INSTALAR = ("El servidor MCP necesita el SDK oficial 'mcp' (MIT), que es un extra opcional:\n"
-            "    pip install \"talosbrowser[mcp] @ git+https://github.com/talos-browser/talosbrowser\"      (o: pip install mcp)\n")
+            "    pip install \"talosbrowser[mcp]\"      (o: pip install mcp)\n")
 
 
 def anadir_argumentos(p: argparse.ArgumentParser) -> None:

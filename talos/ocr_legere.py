@@ -3,7 +3,7 @@
 Talos es OCR-AGNÓSTICO: el seam ``ocr=`` acepta cualquier ``to_text(bytes)->str`` (o callable). Este adaptador
 es la opción "baterías incluidas" con **LegereOCR** — motor OCR ONNX (PP-OCRv5), de propósito GENERAL/domain-free
 (mismo autor) — exactamente como ``[vision]=openai`` o ``[detector]=onnxruntime``: un extra OPCIONAL que NO
-contamina el núcleo domain-free. Se instala aparte, desde su repositorio (``pip install "git+https://github.com/legere-ocr-full/legereocr"``): no es un extra
+contamina el núcleo domain-free. Se instala aparte (``pip install legereocr``): no es un extra
 de Talos. Degrada LIMPIO si ``legereocr`` no está (ImportError → el caller cae a lo que diera la capa de texto).
 
 Los PESOS ONNX los gestiona ``legereocr`` (no Talos). El perfil por defecto es el del propio motor; el consumidor
