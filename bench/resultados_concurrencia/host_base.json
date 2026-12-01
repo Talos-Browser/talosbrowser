@@ -1,0 +1,298 @@
+{
+ "procs": 4,
+ "hilos": 4,
+ "rondas": 6,
+ "hold_s": 0.2,
+ "justo": false,
+ "tandas": [
+  {
+   "machine_wide": true,
+   "rep": 0,
+   "s": 11.15,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 1
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 1.086,
+    "p50": 0.569,
+    "p95": 4.389,
+    "max": 6.539
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 2
+    },
+    "cuenta_b": {
+     "simultaneos_max": 2
+    }
+   },
+   "espera_max_sobre_fifo": 10.9,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  },
+  {
+   "machine_wide": true,
+   "rep": 1,
+   "s": 12.64,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 1
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 1.026,
+    "p50": 0.263,
+    "p95": 4.044,
+    "max": 9.774
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 2
+    },
+    "cuenta_b": {
+     "simultaneos_max": 2
+    }
+   },
+   "espera_max_sobre_fifo": 16.29,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  },
+  {
+   "machine_wide": true,
+   "rep": 2,
+   "s": 10.31,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 1
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 0.837,
+    "p50": 0.164,
+    "p95": 4.59,
+    "max": 8.097
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 2
+    },
+    "cuenta_b": {
+     "simultaneos_max": 2
+    }
+   },
+   "espera_max_sobre_fifo": 13.49,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  },
+  {
+   "machine_wide": false,
+   "rep": 0,
+   "s": 9.87,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 1
+    },
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 0.746,
+    "p50": 0.47,
+    "p95": 2.208,
+    "max": 2.946
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 4
+    },
+    "cuenta_b": {
+     "simultaneos_max": 4
+    }
+   },
+   "espera_max_sobre_fifo": 14.73,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  },
+  {
+   "machine_wide": false,
+   "rep": 1,
+   "s": 5.28,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 1
+    },
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 0
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 0.328,
+    "p50": 0.174,
+    "p95": 0.983,
+    "max": 1.973
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 6
+    },
+    "cuenta_b": {
+     "simultaneos_max": 6
+    }
+   },
+   "espera_max_sobre_fifo": 9.87,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  },
+  {
+   "machine_wide": false,
+   "rep": 2,
+   "s": 5.83,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "logins_procesos": [
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 0
+    },
+    {
+     "cuenta_a": 0,
+     "cuenta_b": 1
+    },
+    {
+     "cuenta_a": 1,
+     "cuenta_b": 0
+    }
+   ],
+   "prestamos": 96,
+   "ok": 96,
+   "errores": {},
+   "espera_s": {
+    "n": 96,
+    "media": 0.354,
+    "p50": 0.144,
+    "p95": 0.996,
+    "max": 3.417
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 6
+    },
+    "cuenta_b": {
+     "simultaneos_max": 6
+    }
+   },
+   "espera_max_sobre_fifo": 17.08,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  }
+ ],
+ "fecha": "2026-10-21 00:23"
+}

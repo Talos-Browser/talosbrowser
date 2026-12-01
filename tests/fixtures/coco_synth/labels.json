@@ -1,0 +1,646 @@
+[
+  {
+    "file": "cocosynth_08_001.png",
+    "word": "barcos",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      3,
+      5,
+      6,
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con barcos",
+    "label_cover_frac": 0.08,
+    "target_cls": 8
+  },
+  {
+    "file": "cocosynth_02_002.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_05_003.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_05_004.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_08_005.png",
+    "word": "barcos",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      8,
+      11,
+      12
+    ],
+    "instr": "Selecciona todas las imágenes con barcos",
+    "label_cover_frac": 0.08,
+    "target_cls": 8
+  },
+  {
+    "file": "cocosynth_01_006.png",
+    "word": "bicicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      8
+    ],
+    "instr": "Selecciona todas las imágenes con bicicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 1
+  },
+  {
+    "file": "cocosynth_05_007.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_07_008.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      9
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  },
+  {
+    "file": "cocosynth_07_010.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  },
+  {
+    "file": "cocosynth_03_011.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_03_012.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      6,
+      7,
+      10,
+      11,
+      14,
+      15
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_03_013.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      6,
+      9,
+      10
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_01_015.png",
+    "word": "bicicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      9,
+      13
+    ],
+    "instr": "Selecciona todas las imágenes con bicicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 1
+  },
+  {
+    "file": "cocosynth_07_016.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      14,
+      15
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  },
+  {
+    "file": "cocosynth_02_017.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_02_018.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_01_019.png",
+    "word": "bicicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "instr": "Selecciona todas las imágenes con bicicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 1
+  },
+  {
+    "file": "cocosynth_02_020.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_03_021.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      4
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_07_022.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  },
+  {
+    "file": "cocosynth_03_023.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      5,
+      6,
+      9,
+      10,
+      13,
+      14
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_07_024.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      9
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  },
+  {
+    "file": "cocosynth_09_026.png",
+    "word": "semáforos",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3
+    ],
+    "instr": "Selecciona todas las imágenes con semáforos",
+    "label_cover_frac": 0.08,
+    "target_cls": 9
+  },
+  {
+    "file": "cocosynth_05_027.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7,
+      8,
+      10,
+      11,
+      12
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_05_028.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      6,
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_05_029.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      9,
+      10,
+      11,
+      12,
+      14
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_01_030.png",
+    "word": "bicicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      12
+    ],
+    "instr": "Selecciona todas las imágenes con bicicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 1
+  },
+  {
+    "file": "cocosynth_10_031.png",
+    "word": "hidrantes",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con hidrantes",
+    "label_cover_frac": 0.08,
+    "target_cls": 10
+  },
+  {
+    "file": "cocosynth_02_032.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_02_033.png",
+    "word": "coches",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7,
+      8,
+      11,
+      12,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con coches",
+    "label_cover_frac": 0.08,
+    "target_cls": 2
+  },
+  {
+    "file": "cocosynth_05_034.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_05_035.png",
+    "word": "autobuses",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      5,
+      9,
+      13
+    ],
+    "instr": "Selecciona todas las imágenes con autobuses",
+    "label_cover_frac": 0.08,
+    "target_cls": 5
+  },
+  {
+    "file": "cocosynth_09_036.png",
+    "word": "semáforos",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      7
+    ],
+    "instr": "Selecciona todas las imágenes con semáforos",
+    "label_cover_frac": 0.08,
+    "target_cls": 9
+  },
+  {
+    "file": "cocosynth_03_037.png",
+    "word": "motocicletas",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con motocicletas",
+    "label_cover_frac": 0.08,
+    "target_cls": 3
+  },
+  {
+    "file": "cocosynth_07_038.png",
+    "word": "camiones",
+    "rows": 4,
+    "cols": 4,
+    "dynamic": false,
+    "positive_cells": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "instr": "Selecciona todas las imágenes con camiones",
+    "label_cover_frac": 0.08,
+    "target_cls": 7
+  }
+]

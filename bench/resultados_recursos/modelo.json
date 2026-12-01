@@ -1,0 +1,200 @@
+[
+ {
+  "chrome_uss": 97.6,
+  "chrome_priv": 159.5,
+  "node_uss": 91.5,
+  "commit_mb": 210.9,
+  "n_proc": 7,
+  "hilos": 189,
+  "handles": 2647,
+  "lanz_s": 1.0,
+  "commit_residual_mb": 464.6,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 3,
+   "renderer": 2
+  },
+  "uss_min_max": [
+   97.2,
+   100.5
+  ],
+  "nombre": "persistente N=1 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 98.1,
+  "chrome_priv": 160.7,
+  "node_uss": 92.1,
+  "commit_mb": -325.5,
+  "n_proc": 8,
+  "hilos": 192,
+  "handles": 2715,
+  "lanz_s": 0.9,
+  "commit_residual_mb": -553.5,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 2
+  },
+  "uss_min_max": [
+   97.1,
+   98.6
+  ],
+  "nombre": "compartido N=1 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 391.8,
+  "chrome_priv": 648.2,
+  "node_uss": 94.4,
+  "commit_mb": -150.6,
+  "n_proc": 29,
+  "hilos": 757,
+  "handles": 10785,
+  "lanz_s": 2.42,
+  "commit_residual_mb": 848.7,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 4,
+   "crashpad-handler": 5,
+   "gpu-process": 4,
+   "utility": 8,
+   "renderer": 8
+  },
+  "uss_min_max": [
+   391.1,
+   394.1
+  ],
+  "nombre": "persistente N=4 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 242.0,
+  "chrome_priv": 352.0,
+  "node_uss": 94.5,
+  "commit_mb": -502.4,
+  "n_proc": 11,
+  "hilos": 300,
+  "handles": 3808,
+  "lanz_s": 0.9,
+  "commit_residual_mb": -893.3,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 5
+  },
+  "uss_min_max": [
+   238.6,
+   242.2
+  ],
+  "nombre": "compartido N=4 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 788.1,
+  "chrome_priv": 1291.3,
+  "node_uss": 97.8,
+  "commit_mb": 1534.2,
+  "n_proc": 60,
+  "hilos": 1525,
+  "handles": 21924,
+  "lanz_s": 4.16,
+  "commit_residual_mb": 183.9,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 8,
+   "crashpad-handler": 12,
+   "gpu-process": 8,
+   "utility": 16,
+   "renderer": 16
+  },
+  "uss_min_max": [
+   786.6,
+   789.1
+  ],
+  "nombre": "persistente N=8 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 427.7,
+  "chrome_priv": 587.1,
+  "node_uss": 97.5,
+  "commit_mb": -545.6,
+  "n_proc": 14,
+  "hilos": 437,
+  "handles": 5180,
+  "lanz_s": 1.02,
+  "commit_residual_mb": -806.6,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 9
+  },
+  "uss_min_max": [
+   425.9,
+   429.3
+  ],
+  "nombre": "compartido N=8 (NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 284.7,
+  "chrome_priv": 412.5,
+  "node_uss": 94.6,
+  "commit_mb": 129.3,
+  "n_proc": 16,
+  "hilos": 472,
+  "handles": 6144,
+  "lanz_s": 1.39,
+  "commit_residual_mb": 472.4,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 4,
+   "gpu-process": 4,
+   "utility": 4,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   284.3,
+   285.4
+  ],
+  "nombre": "persistente N=4 (headless-shell)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 211.6,
+  "chrome_priv": 283.7,
+  "node_uss": 94.1,
+  "commit_mb": -157.3,
+  "n_proc": 7,
+  "hilos": 224,
+  "handles": 2471,
+  "lanz_s": 0.65,
+  "commit_residual_mb": -958.1,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "gpu-process": 1,
+   "utility": 1,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   210.8,
+   212.7
+  ],
+  "nombre": "compartido N=4 (headless-shell)",
+  "reps": 5
+ }
+]

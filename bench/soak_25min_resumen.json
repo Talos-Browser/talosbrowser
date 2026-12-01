@@ -1,0 +1,179 @@
+{
+  "muestras_totales": 50,
+  "muestras_tras_calentamiento": 31,
+  "criterios": {
+    "rss_mb": {
+      "criterio": "RSS Python (MB/h)",
+      "pendiente_por_h": 1.321,
+      "r": 0.36,
+      "tope": 5.0,
+      "min": 67.01,
+      "max": 68.34,
+      "mediana": 67.49,
+      "ok": true
+    },
+    "handles": {
+      "criterio": "handles (por h)",
+      "pendiente_por_h": -148.953,
+      "r": -0.179,
+      "tope": 30.0,
+      "min": 535,
+      "max": 771,
+      "mediana": 625,
+      "ok": true
+    },
+    "py_threads": {
+      "criterio": "hilos Python (por h)",
+      "pendiente_por_h": -2.376,
+      "r": -0.088,
+      "tope": 1.0,
+      "min": 15,
+      "max": 21,
+      "mediana": 15,
+      "ok": true
+    },
+    "os_threads": {
+      "criterio": "hilos del SO (por h)",
+      "pendiente_por_h": -3.366,
+      "r": -0.115,
+      "tope": 1.0,
+      "min": 18,
+      "max": 25,
+      "mediana": 19,
+      "ok": true
+    },
+    "acct_files": {
+      "criterio": "archivos de la cuenta (por h)",
+      "pendiente_por_h": 0.0,
+      "r": 0.0,
+      "tope": 1.0,
+      "min": 3,
+      "max": 3,
+      "mediana": 3,
+      "ok": true
+    },
+    "acct_tmp": {
+      "criterio": "temporales de la cuenta (por h)",
+      "pendiente_por_h": 0.0,
+      "r": 0.0,
+      "tope": 1.0,
+      "min": 0,
+      "max": 0,
+      "mediana": 0,
+      "ok": true
+    },
+    "profile_locks": {
+      "criterio": "candados/temporales de perfil (por h)",
+      "pendiente_por_h": -0.912,
+      "r": -0.068,
+      "tope": 1.0,
+      "min": 6,
+      "max": 10,
+      "mediana": 8,
+      "ok": true
+    },
+    "dl_files": {
+      "criterio": "archivos en la carpeta de descargas (por h)",
+      "pendiente_por_h": 0.0,
+      "r": 0.0,
+      "tope": 1.0,
+      "min": 0,
+      "max": 0,
+      "mediana": 0,
+      "ok": true
+    },
+    "tmpdir_entries": {
+      "criterio": "entradas del TEMP propio (por h)",
+      "pendiente_por_h": -5.7,
+      "r": -0.161,
+      "tope": 1.0,
+      "min": 3,
+      "max": 12,
+      "mediana": 5,
+      "ok": true
+    },
+    "chromium_al_cerrar": {
+      "criterio": "Chromium hijos tras cerrar vuelve a la línea base",
+      "base": 0,
+      "final": 0,
+      "ok": true
+    },
+    "hilos_al_cerrar": {
+      "criterio": "hilos Python tras cerrar",
+      "base": 2,
+      "final": 1,
+      "ok": true
+    },
+    "handles_al_cerrar": {
+      "criterio": "handles tras cerrar (holgura 50)",
+      "base": 201,
+      "final": 256,
+      "ok": false
+    },
+    "temporales_al_cerrar": {
+      "criterio": "temporales y candados tras cerrar",
+      "acct_tmp": 0,
+      "profile_locks": 6,
+      "dl_files": 0,
+      "ok": true
+    }
+  },
+  "info_children_rss_mb": {
+    "pendiente_por_h": -138.66
+  },
+  "ok": false,
+  "hilos_sin_terminar": [],
+  "linea_base": {
+    "t_s": 1.4,
+    "rss_mb": 44.12,
+    "handles": 201,
+    "fds": -1,
+    "py_threads": 2,
+    "os_threads": 7,
+    "children": 0,
+    "chromium": 0,
+    "children_rss_mb": 0.0,
+    "acct_files": 0,
+    "acct_tmp": 0,
+    "profile_locks": 0,
+    "dl_files": 0,
+    "tmpdir_entries": 0,
+    "ops_ok": 0,
+    "ops_err": 0,
+    "logins": 0,
+    "recipes": 0,
+    "blocked_ctx": 0
+  },
+  "final": {
+    "t_s": 1502.9,
+    "rss_mb": 66.05,
+    "handles": 256,
+    "fds": -1,
+    "py_threads": 1,
+    "os_threads": 4,
+    "children": 0,
+    "chromium": 0,
+    "children_rss_mb": 0.0,
+    "acct_files": 3,
+    "acct_tmp": 0,
+    "profile_locks": 6,
+    "dl_files": 0,
+    "tmpdir_entries": 0,
+    "ops_ok": 4421,
+    "ops_err": 0,
+    "logins": 13,
+    "recipes": 68,
+    "blocked_ctx": 567
+  },
+  "operaciones_ok": 4421,
+  "errores": {},
+  "muestras_de_error": [],
+  "inicios_de_sesion": 13,
+  "inicios_en_servidor": 13,
+  "recetas": 68,
+  "contextos_block_resources": 567,
+  "vencidas_en_fallo_a_proposito": 0,
+  "vencidas_en_prestamo": 1,
+  "minutos": 25.0,
+  "hilos": 3
+}

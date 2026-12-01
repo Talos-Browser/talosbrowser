@@ -1,0 +1,95 @@
+{
+ "reps": 3,
+ "resumen": {
+  "hoy": {
+   "evaluate_8hilos_llamadas_s": 568.33,
+   "evaluate_8hilos_us": 14076.29,
+   "evaluate_us": 5781.64,
+   "is_closed_us": 0.26,
+   "locator_us": 2.42,
+   "text_content_us": 9392.03,
+   "url_us": 0.39
+  },
+  "puente": {
+   "evaluate_8hilos_llamadas_s": 503.19,
+   "evaluate_8hilos_us": 15898.41,
+   "evaluate_us": 6483.85,
+   "is_closed_us": 116.85,
+   "locator_us": 97.44,
+   "text_content_us": 10779.63,
+   "url_us": 95.42
+  }
+ },
+ "crudo": {
+  "hoy": [
+   {
+    "modelo": "hoy",
+    "is_closed_us": 0.25135000032605603,
+    "url_us": 0.40520000038668513,
+    "locator_us": 2.4181499975384213,
+    "evaluate_us": 4834.729333330567,
+    "text_content_us": 8921.225000037037,
+    "evaluate_8hilos_us": 14390.815749975445,
+    "evaluate_8hilos_llamadas_s": 555.9101123238028,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy",
+    "is_closed_us": 0.2701999983401038,
+    "url_us": 0.36594999983208254,
+    "locator_us": 2.8914499998791143,
+    "evaluate_us": 7160.751333285589,
+    "text_content_us": 9392.025666699434,
+    "evaluate_8hilos_us": 14076.285749979434,
+    "evaluate_8hilos_llamadas_s": 568.3317419164845,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy",
+    "is_closed_us": 0.262100002146326,
+    "url_us": 0.3869499996653758,
+    "locator_us": 2.4057499977061525,
+    "evaluate_us": 5781.638333331405,
+    "text_content_us": 9395.420000024993,
+    "evaluate_8hilos_us": 11835.051749985723,
+    "evaluate_8hilos_llamadas_s": 675.9581765250541,
+    "talos": "<repo>\\talos"
+   }
+  ],
+  "puente": [
+   {
+    "modelo": "puente",
+    "is_closed_us": 133.42844999715453,
+    "url_us": 95.42309999960708,
+    "locator_us": 97.44099999807077,
+    "evaluate_us": 6008.899000007659,
+    "text_content_us": 9613.971666646345,
+    "evaluate_8hilos_us": 16472.797749993333,
+    "evaluate_8hilos_llamadas_s": 485.6491363164607,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente",
+    "is_closed_us": 82.37635000114096,
+    "url_us": 92.65830000367714,
+    "locator_us": 97.16734999528853,
+    "evaluate_us": 6483.850666651658,
+    "text_content_us": 10779.633666679729,
+    "evaluate_8hilos_us": 15898.411499983924,
+    "evaluate_8hilos_llamadas_s": 503.19492610995064,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente",
+    "is_closed_us": 116.85060000309022,
+    "url_us": 120.3040999971563,
+    "locator_us": 142.76945000165142,
+    "evaluate_us": 6530.0096666517975,
+    "text_content_us": 11723.342333328523,
+    "evaluate_8hilos_us": 15891.077250016679,
+    "evaluate_8hilos_llamadas_s": 503.4271669651347,
+    "talos": "<repo>\\talos"
+   }
+  ]
+ }
+}

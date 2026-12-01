@@ -1,0 +1,45 @@
+# Runtime de Talos: perfiles persistentes y evidencia (NO se versiona ni se distribuye)
+.talos/
+*.pdf
+
+# Referencia de API generada (docs/generar_api.py): no se versiona
+docs/api/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+wheelhouse/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Entornos virtuales
+.venv/
+# Claves privadas de API para probar con LLM reales; nunca se versionan
+.env
+.env.*
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Pesos del detector descargados en tiempo de ejecución (talos/captcha/objectdet.py, sha256 fijado en el código)
+talos/captcha/_weights/
+
+# Fixtures sintéticas del eval del detector (19MB, regenerables por tests/eval/coco_synth.py)
+tests/fixtures/coco_synth/*.png
+
+# Secretos de ejemplo de docker-compose (nunca se versionan; cubre talos_seal_key_a, _b y variantes)
+examples/docker/talos_seal_key*
+
+# Marcador que deja el exportador de publicación
+.exportacion-legere

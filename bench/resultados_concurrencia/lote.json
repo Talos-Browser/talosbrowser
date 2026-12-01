@@ -1,0 +1,55 @@
+{
+ "workers": 4,
+ "items": 40,
+ "filas": [
+  {
+   "modelo": "persistent",
+   "rep": 0,
+   "items": 40,
+   "ok": 40,
+   "s": 23.07,
+   "items_s": 1.734,
+   "errores": [],
+   "hijos_vivos_al_final": 0,
+   "procesos_vistos": 319,
+   "huerfanos_tras_salir": 0
+  },
+  {
+   "modelo": "driver",
+   "rep": 0,
+   "items": 40,
+   "ok": 40,
+   "s": 12.19,
+   "items_s": 3.282,
+   "errores": [],
+   "hijos_vivos_al_final": 0,
+   "procesos_vistos": 284,
+   "huerfanos_tras_salir": 0
+  },
+  {
+   "modelo": "persistent",
+   "rep": 1,
+   "items": 40,
+   "ok": 40,
+   "s": 23.05,
+   "items_s": 1.735,
+   "errores": [],
+   "hijos_vivos_al_final": 0,
+   "procesos_vistos": 323,
+   "huerfanos_tras_salir": 0
+  },
+  {
+   "modelo": "driver",
+   "rep": 1,
+   "items": 40,
+   "ok": 40,
+   "s": 14.23,
+   "items_s": 2.812,
+   "errores": [],
+   "hijos_vivos_al_final": 0,
+   "procesos_vistos": 249,
+   "huerfanos_tras_salir": 0
+  }
+ ],
+ "fecha": "2026-10-21 00:56"
+}

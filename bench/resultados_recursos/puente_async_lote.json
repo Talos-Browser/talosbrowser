@@ -1,0 +1,183 @@
+{
+ "reps": 3,
+ "resumen": {
+  "hoy": {
+   "contextos": null,
+   "huerfanos": 0,
+   "items": 40,
+   "items_s": 0.94,
+   "lanzamientos": null,
+   "ok": 40,
+   "pico_chrome_node_uss": 4554.76
+  },
+  "hoy_reuse": {
+   "contextos": null,
+   "huerfanos": 8,
+   "items": 40,
+   "items_s": 0.97,
+   "lanzamientos": null,
+   "ok": 40,
+   "pico_chrome_node_uss": 3691.05
+  },
+  "puente_persistente": {
+   "contextos": 40,
+   "huerfanos": 0,
+   "items": 40,
+   "items_s": 0.86,
+   "lanzamientos": 40,
+   "ok": 40,
+   "pico_chrome_node_uss": 3522.74
+  },
+  "puente": {
+   "contextos": 40,
+   "huerfanos": 0,
+   "items": 40,
+   "items_s": 0.31,
+   "lanzamientos": 1,
+   "ok": 40,
+   "pico_chrome_node_uss": 6377.45
+  }
+ },
+ "crudo": {
+  "hoy": [
+   {
+    "modelo": "hoy",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.7241456950000514,
+    "pico_chrome_node_uss": 4554.76171875,
+    "errores": [],
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.946254094551056,
+    "pico_chrome_node_uss": 4308.67578125,
+    "errores": [],
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.9398417935172625,
+    "pico_chrome_node_uss": 4604.53515625,
+    "errores": [],
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   }
+  ],
+  "hoy_reuse": [
+   {
+    "modelo": "hoy_reuse",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.6960758831719394,
+    "pico_chrome_node_uss": 4694.0703125,
+    "errores": [],
+    "huerfanos": 8,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy_reuse",
+    "items": 40,
+    "ok": 40,
+    "items_s": 1.0794022138851964,
+    "pico_chrome_node_uss": 3427.40234375,
+    "errores": [],
+    "huerfanos": 8,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "hoy_reuse",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.9728549015174911,
+    "pico_chrome_node_uss": 3691.046875,
+    "errores": [],
+    "huerfanos": 8,
+    "talos": "<repo>\\talos"
+   }
+  ],
+  "puente_persistente": [
+   {
+    "modelo": "puente_persistente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.8031093486723441,
+    "pico_chrome_node_uss": 2740.89453125,
+    "errores": [],
+    "lanzamientos": 40,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente_persistente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.8646986968848872,
+    "pico_chrome_node_uss": 5064.9140625,
+    "errores": [],
+    "lanzamientos": 40,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente_persistente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.9571377881752929,
+    "pico_chrome_node_uss": 3522.7421875,
+    "errores": [],
+    "lanzamientos": 40,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   }
+  ],
+  "puente": [
+   {
+    "modelo": "puente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.31440852434389244,
+    "pico_chrome_node_uss": 6377.453125,
+    "errores": [],
+    "lanzamientos": 1,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.3055066240022637,
+    "pico_chrome_node_uss": 6376.9921875,
+    "errores": [],
+    "lanzamientos": 1,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   },
+   {
+    "modelo": "puente",
+    "items": 40,
+    "ok": 40,
+    "items_s": 0.3269859480519379,
+    "pico_chrome_node_uss": 6380.0546875,
+    "errores": [],
+    "lanzamientos": 1,
+    "contextos": 40,
+    "huerfanos": 0,
+    "talos": "<repo>\\talos"
+   }
+  ]
+ }
+}

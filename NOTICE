@@ -1,0 +1,227 @@
+Talos
+Copyright 2026 Cristian Camilo Robledo Cuellar
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+THIRD-PARTY COMPONENT NOTICES
+================================================================================
+
+To work, Talos requires, invokes or downloads the third-party components
+listed below. They are not owned by the holder of Talos, they are not
+distributed inside the Software (except those in section 6), and they are
+governed exclusively by their own licenses. Whoever uses Talos is responsible
+for reviewing and complying with those licenses.
+
+
+1. REQUIRED DEPENDENCIES
+--------------------------------------------------------------------------------
+
+  Playwright (Python)          Apache-2.0        Microsoft Corporation
+  Pydantic                     MIT               Pydantic Services Inc. and others
+  cryptography                 Apache-2.0 / BSD  Python Cryptographic Authority
+  greenlet (from Playwright;   MIT and PSF-2.0   Alexey Borzenkov and others
+    talos.aio uses it directly)
+
+
+2. OPTIONAL DEPENDENCIES (by install extra)
+--------------------------------------------------------------------------------
+
+  [no extra: used only if already installed]
+  patchright                   Apache-2.0        Microsoft; patches by Kaliiiiiiiiii-Vinyzu
+                               (talos.browser prefers it over Playwright; tested with 1.64.1)
+  httpcore                     BSD-3-Clause      Encode OSS Ltd. (pinned transport in talos/http.py)
+  certifi                      MPL-2.0           Kenneth Reitz and others (Mozilla root bundle, used by the
+                               CLI and the local TLS proxy; imported, not redistributed)
+  beautifulsoup4               MIT               Leonard Richardson (fallback in talos/readable.py)
+
+  [vision]
+  openai (Python SDK)          Apache-2.0        OpenAI
+
+  [anthropic]
+  anthropic (Python SDK)       Apache-2.0        Anthropic (tested with 2.1.0; license read from its METADATA)
+  (brings httpx2 BSD-3, docstring-parser MIT, jiter MIT, anyio MIT, sniffio, opentelemetry-api Apache-2.0)
+
+  [ocr]
+  pytesseract                  Apache-2.0        Samuel Hoffstaetter and others
+  opencv-python-headless       Apache-2.0        OpenCV team / Olli-Pekka Heinisuo (its wheels bundle FFmpeg, LGPL-2.1: see section 4)
+  numpy                        BSD-3-Clause      NumPy Developers
+
+  [service] / [batch]
+  httpx                        BSD-3-Clause      Encode OSS Ltd.
+  psutil                       BSD-3-Clause      Giampaolo Rodola
+
+  [fast]
+  curl_cffi                    MIT               Yifei Kong and others
+  selectolax                   MIT               Artem Golubin
+                               (the Lexbor engine is preferred; the Modest engine, LGPL-2.1, inside the
+                               selectolax wheel is only a fallback and is not redistributed)
+  lxml                         BSD-3-Clause      lxml dev team (XPath in the fast path)
+  brotli                       MIT               The Brotli Authors (Content-Encoding br; license read from its METADATA, 1.2.1)
+  zstandard                    BSD-3-Clause      Gregory Szorc (Content-Encoding zstd on Python < 3.14; METADATA, 0.25.0)
+
+  [read]
+  trafilatura                  Apache-2.0        Adrien Barbaresi
+  markdownify                  MIT               Matthew Dapena-Tretter
+
+  [pdf]
+  pypdf                        BSD-3-Clause      Mathieu Fenniak and others
+
+  [detector]
+  onnxruntime                  MIT               Microsoft Corporation
+
+  [tsa]  (RFC 3161 timestamp of the evidence log; >= 1.0.6 because of CVE-2026-33753)
+  rfc3161-client               Apache-2.0        Trail of Bits
+
+  [warc]  (WARC/1.1 of the HTTP exchange of the evidence)
+  warcio                       Apache-2.0        Webrecorder (Ilya Kreymer and others)
+  six (dependency of warcio)   MIT               Benjamin Peterson
+
+  [mcp]  (MCP server; licenses verified in the metadata of mcp 2.3.0 on 2026-10-20)
+  mcp (official SDK)           MIT               Anthropic, PBC
+  mcp-types                    MIT               Anthropic, PBC
+  httpx2 / httpcore2           BSD-3-Clause      Encode OSS Ltd.
+  pydantic                     MIT               Pydantic Services Inc. and others
+  anyio                        MIT               Alex Gronholm
+  starlette / uvicorn          BSD-3-Clause      Encode OSS Ltd.
+  sse-starlette                BSD-3-Clause      Sysid and others
+  jsonschema / referencing     MIT               Julian Berman
+  rpds-py, attrs               MIT               Julian Berman / Hynek Schlawack
+  PyJWT                        MIT               Jose Padilla and others
+  python-multipart             Apache-2.0        Andrew Dunham / Marcelo Trylesinski
+  opentelemetry-api            Apache-2.0        OpenTelemetry Authors
+  typing-extensions            PSF-2.0           Python Software Foundation
+  pywin32 (Windows only)       PSF               Mark Hammond and others
+  (and other permissive transitive packages: click, h11, idna, cffi/pycparser, annotated-types,
+   typing-inspection, truststore). None is GPL or AGPL; the LGPL cases are listed in section 4.
+
+  [otel]  (OpenTelemetry spans, Config.otel=True; API only, the integrator picks the SDK)
+  opentelemetry-api            Apache-2.0        OpenTelemetry Authors (CNCF)
+
+  [docs]  (API reference: docs/generar_api.py; licenses verified in the metadata of pdoc 16.0.0 on 2026-10-21)
+  pdoc                         MIT-0             Maximilian Hils and contributors
+  Jinja2 / MarkupSafe          BSD-3-Clause      Pallets
+  Pygments                     BSD-2-Clause      Georg Brandl and others
+  markdown2                    MIT               Trent Mick and others
+
+  [dev]
+  pytest                       MIT               Holger Krekel and others
+  Pillow                       MIT-CMU           Jeffrey A. Clark and contributors
+  hypothesis                   MPL-2.0           David R. MacIver and contributors
+  sortedcontainers             Apache-2.0        Grant Jenks
+  exceptiongroup               MIT               Alex Gronholm (Python 3.10 only)
+  (hypothesis runs only in the property tests: Talos neither imports nor distributes it. Licenses
+   verified in the metadata of hypothesis 6.170.9 and 6.168.5, and of Python 3.10, on 2026-10-24.)
+
+  [benchmarks only: bench/, not part of the package and not distributed in the wheel]
+  aiohttp, requests, niquests, readability-lxml, tiktoken: permissive licenses (Apache-2.0, MIT, BSD).
+
+  OCR with LegereOCR is not an install extra: LegereOCR (Apache-2.0, same holder,
+  https://github.com/legere-ocr-full/legereocr) is installed separately from its repository; see docs/GUIA.md.
+
+
+3. ARTIFACTS DOWNLOADED AT RUN TIME
+--------------------------------------------------------------------------------
+
+The following artifacts are NOT distributed with Talos: they are downloaded to
+the machine of whoever uses the corresponding features. Each one keeps the
+license of its holder.
+
+  a) CHROMIUM BROWSER ENGINE
+     Downloaded by Playwright through `playwright install chromium`.
+     Chromium is distributed under BSD-3-Clause and additional licenses of its
+     components. See: https://chromium.googlesource.com/chromium/src/+/main/LICENSE
+
+  b) OBJECT DETECTOR WEIGHTS ([detector] extra)
+     The module `talos/captcha/objectdet.py` downloads pretrained YOLOX
+     weights from the official releases of the project, with a sha256
+     verification pinned in the code and over HTTPS only.
+     YOLOX: Apache-2.0 - Megvii, Inc. (https://github.com/Megvii-BaseDetection/YOLOX)
+     The weights were trained on the COCO dataset, whose annotations are
+     published under CC BY 4.0 and whose images are subject to the terms of
+     their respective authors.
+
+  c) TESSERACT ENGINE ([ocr] extra)
+     `pytesseract` is a wrapper: it requires the Tesseract OCR binary to be
+     installed separately by whoever uses it.
+     Tesseract: Apache-2.0 - Google Inc. and contributors.
+
+  d) DOCKER IMAGE COMPONENTS (`Dockerfile`)
+     The `Dockerfile` does NOT include these packages: `apt` installs them
+     when the image is built on the machine of whoever uses it. The base image
+     is `python:3.12-slim` (Debian; PSF-2.0 and the licenses of each package).
+     `xvfb` (virtual X server, MIT/X11 license) and `tini` (MIT) are added,
+     plus the dependencies installed by `playwright install --with-deps
+     chromium` (among them fonts: Liberation (OFL), IPA (IPA Font License) and
+     FreeFont, Unifont and WenQuanYi Zen Hei, which are GPL with a font
+     exception). None is linked with Talos or redistributed with it; whoever
+     publishes an image built from this `Dockerfile` redistributes them and
+     must comply with those licenses.
+
+  e) PUBLIC TEST BENCH TASKS (`bench/publico/`, development only)
+     The WebVoyager tasks are NOT versioned: `bench/publico/bajar_datos.py`
+     downloads them with sha256 verification. (The judge prompts that do ship
+     with the Software are listed in section 6.)
+
+
+4. LICENSES DELIBERATELY EXCLUDED
+--------------------------------------------------------------------------------
+
+So that whoever uses Talos under Apache-2.0 does not inherit copyleft,
+components under copyleft licenses, in particular GPL, AGPL and LGPL, have
+been deliberately excluded. Among others, html2text (GPLv3) and PyMuPDF / fitz
+(AGPL) were rejected and permissive alternatives were chosen. LGPL-2.1 code can be present
+in two places, both inside wheels that pip installs and that Talos does not redistribute: the Modest engine in
+the selectolax wheel (see section 2), used only as a fallback when Lexbor is unavailable, and the FFmpeg libraries
+bundled in the opencv-python-headless wheels (extras [ocr] and [detector]), which Talos does not use for video.
+
+Any future contribution or dependency must respect this restriction.
+
+
+5. VERIFICATION
+--------------------------------------------------------------------------------
+
+The licenses listed here correspond to the versions current at the publication
+date of this version of the Software. Their holders may change them in later
+versions. To check the effective license of what is installed in a given
+environment:
+
+    pip show <package>
+
+
+6. THIRD-PARTY FILES THAT SHIP WITH THE SOFTWARE
+--------------------------------------------------------------------------------
+
+Unlike the above, these files do ship with Talos, and they are governed not by
+the license of Talos but by that of their holder:
+
+  examples/docker/seccomp-chromium.json
+     Docker default seccomp profile (`seccomp/default.json` from
+     https://github.com/moby/profiles, commit 6fe7deb of 2026-09-17), by
+     Docker, Inc. and the Moby contributors, under Apache-2.0. License text:
+     examples/docker/LICENSE-seccomp-chromium.txt. Modified: four rules
+     (with the comment "TalosBrowser:") generated by
+     `docker/seccomp_chromium.py` are added, for the Chromium sandbox
+     without CAP_SYS_ADMIN; the rest of the file is as in the original.
+
+  talos/data/public_suffix_list.dat
+     Public Suffix List of the Mozilla Foundation and contributors, under
+     MPL-2.0 (https://mozilla.org/MPL/2.0/). Source:
+     https://publicsuffix.org/list/public_suffix_list.dat, copy of
+     2026-10-24 (VERSION 2026-10-22_08-36-41_UTC, commit 8437e526), sha256
+     0232f4df0831911356e8ee1f4d5c3b6b12c0ed3f6bd66b0f81c8ab5d3d49e9ca.
+     It ships UNMODIFIED, with its notice at the top; the MPL-2.0 applies to
+     that file and not to the rest of Talos. Its source is at the URL above;
+     `talos/psl.py` only reads it.
+
+  bench/publico/juez_prompts.py
+     The judge prompts of WebVoyager, copied unchanged from
+     `evaluation/auto_eval.py` of https://github.com/MinorJerry/WebVoyager
+     (Apache-2.0, by the WebVoyager authors).
+
+  tests/fixtures/coco_synth/labels.json
+     Labels (`positive_cells`) computed from the bounding boxes of the COCO
+     val2017 annotations (CC BY 4.0, COCO Consortium,
+     https://cocodataset.org/#termsofuse). The images are not included.
+
+--------------------------------------------------------------------------------
+Last updated: November 2026 - Talos 0.2.0

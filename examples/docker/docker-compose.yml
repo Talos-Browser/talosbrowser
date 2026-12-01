@@ -1,0 +1,83 @@
+# Varias cuentas de Talos, cada una en su contenedor con su volumen de perfil y su clave de sellado.
+#
+#   docker compose -f examples/docker/docker-compose.yml build
+#   docker compose -f examples/docker/docker-compose.yml run --rm cuenta-a
+#
+# Aislamiento: el volumen `cuenta_a` solo lo monta `cuenta-a`; `cuenta-b` no ve cookies, historial ni cache de A.
+# Cada cuenta tiene SU clave: con una sola compartida, quien saque la de un contenedor (p. ej. una pagina que rompa
+# el renderer y luego su sandbox) abriria tambien el volumen de la otra cuenta.
+# No compartas la red entre cuentas (`network_mode: host`, `service:...`): el Xvfb del entrypoint pide su cookie, pero
+# cualquier otro servicio que escuche en 127.0.0.1 de un contenedor queda al alcance de la otra cuenta.
+# Ejecutar desde la raiz del repo o ajustar `context`.
+
+x-talos: &talos
+  build:
+    context: ../..
+    dockerfile: Dockerfile
+    args:
+      TALOS_EXTRAS: fast
+  image: talos:local
+  init: true                # tini como PID 1: recoge los zombis de Chromium (la imagen ya trae tini; esto es doble red)
+  # shm_size: Chromium no lo necesita (Playwright pasa --disable-dev-shm-usage), pero cuenta.py usa seal_profile y
+  # el perfil en claro vive en /dev/shm mientras corre: 64 MB de fabrica no bastan para un perfil con historial.
+  shm_size: 512m
+  # /tmp en RAM: alli Chromium pone su memoria compartida (con --disable-dev-shm-usage) y Playwright sus trazas y
+  # temporales; en la capa del contenedor quedarian en el disco. Sin esto, seal_profile avisa seal_profile_tmp_on_disk.
+  tmpfs:
+    - /tmp:size=256m
+  security_opt:
+    - no-new-privileges:true
+    # El seccomp de Docker por defecto mas clone/unshare/chroot: Chromium arma su sandbox (espacio de usuarios propio
+    # y chroot) sin CAP_SYS_ADMIN ni --privileged. cuenta.py lo usa con chromium_sandbox=True; sin este perfil Chromium
+    # no arranca asi (docker/seccomp_chromium.py lo regenera; docs/GUIA.md, «Sandbox de Chromium»).
+    - seccomp=./seccomp-chromium.json
+  cap_drop: [ALL]           # sin capacidades: el sandbox de Chromium no las necesita con el perfil de arriba
+  restart: "no"
+  volumes:
+    - ./cuenta.py:/scripts/cuenta.py:ro
+  command: ["python", "/scripts/cuenta.py"]
+
+services:
+  cuenta-a:
+    <<: *talos
+    secrets:
+      - talos_seal_key_a
+    environment:
+      # Clave de sellado de los secretos en disco (cookies de sesion, estado de cuenta, perfil) sin DPAPI: ruta del
+      # secreto montado, mejor que la clave en TALOS_SEAL_KEY (el entorno lo leen los procesos del mismo usuario).
+      TALOS_SEAL_KEY_FILE: /run/secrets/talos_seal_key_a
+      TZ: America/Bogota
+      TALOS_CUENTA: cuenta-a
+    volumes:
+      - ./cuenta.py:/scripts/cuenta.py:ro
+      - cuenta_a:/data
+    mem_limit: 1536m        # un Chromium cabe holgado; ajustar segun el sitio y las pestanas
+    memswap_limit: 1536m    # sin swap: al pasarse, el contenedor muere solo y no el servidor
+    pids_limit: 512
+
+  cuenta-b:
+    <<: *talos
+    secrets:
+      - talos_seal_key_b
+    environment:
+      TALOS_SEAL_KEY_FILE: /run/secrets/talos_seal_key_b
+      TZ: America/Bogota
+      TALOS_CUENTA: cuenta-b
+    volumes:
+      - ./cuenta.py:/scripts/cuenta.py:ro
+      - cuenta_b:/data
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 512
+
+volumes:
+  cuenta_a:
+  cuenta_b:
+
+secrets:
+  # 32 bytes aleatorios POR CUENTA en archivos FUERA del repo, p. ej.
+  #   head -c 32 /dev/urandom > talos_seal_key_a; head -c 32 /dev/urandom > talos_seal_key_b; chmod 0400 talos_seal_key_*
+  talos_seal_key_a:
+    file: ./talos_seal_key_a
+  talos_seal_key_b:
+    file: ./talos_seal_key_b

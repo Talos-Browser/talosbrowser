@@ -1,0 +1,330 @@
+{
+ "comando": "bench/concurrencia_techo.py nav --via directo --modelo driver --rondas 4 (4 corridas)",
+ "fecha": "2026-10-21",
+ "lanzamientos": 512,
+ "ok": 512,
+ "errores": 0,
+ "relanzamientos_21": 7,
+ "tandas": [
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 30.9,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.289,
+    "p50": 0.282,
+    "p95": 0.312,
+    "max": 0.426
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 3.844,
+    "p50": 0.461,
+    "p95": 21.176,
+    "max": 27.311
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 0,
+   "espera_max_sobre_fifo": 13.49,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 1
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 1,
+   "s": 41.57,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.338,
+    "p50": 0.296,
+    "p95": 0.432,
+    "max": 1.719
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 6.181,
+    "p50": 1.688,
+    "p95": 19.2,
+    "max": 28.908
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 1,
+   "espera_max_sobre_fifo": 12.2,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 1
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 31.51,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.296,
+    "p50": 0.29,
+    "p95": 0.328,
+    "max": 0.483
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 4.243,
+    "p50": 0.493,
+    "p95": 20.229,
+    "max": 27.744
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 0,
+   "espera_max_sobre_fifo": 13.38,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 2
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 1,
+   "s": 32.85,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.291,
+    "p50": 0.286,
+    "p95": 0.324,
+    "max": 0.418
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 5.256,
+    "p50": 2.673,
+    "p95": 17.744,
+    "max": 26.27
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 0,
+   "espera_max_sobre_fifo": 12.91,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 2
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 38.57,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.301,
+    "p50": 0.298,
+    "p95": 0.338,
+    "max": 0.416
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 4.968,
+    "p50": 2.124,
+    "p95": 17.638,
+    "max": 28.369
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 0,
+   "espera_max_sobre_fifo": 13.48,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 3
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 1,
+   "s": 42.73,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.331,
+    "p50": 0.298,
+    "p95": 0.329,
+    "max": 1.499
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 6.043,
+    "p50": 0.716,
+    "p95": 31.238,
+    "max": 38.789
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 4,
+   "espera_max_sobre_fifo": 16.76,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 3
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 40.26,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.329,
+    "p50": 0.32,
+    "p95": 0.35,
+    "max": 0.876
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 5.153,
+    "p50": 0.625,
+    "p95": 27.369,
+    "max": 35.893
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 2,
+   "espera_max_sobre_fifo": 15.6,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 4
+  },
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 1,
+   "s": 49.82,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.357,
+    "p50": 0.353,
+    "p95": 0.43,
+    "max": 0.462
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 7.28,
+    "p50": 4.395,
+    "p95": 26.022,
+    "max": 30.847
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "relanzamientos_21": 0,
+   "espera_max_sobre_fifo": 12.35,
+   "fallos_proceso": [],
+   "detalle_errores": [],
+   "corrida": 4
+  }
+ ]
+}

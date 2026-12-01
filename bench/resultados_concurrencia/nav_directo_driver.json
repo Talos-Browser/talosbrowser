@@ -1,0 +1,58 @@
+{
+ "procs": 4,
+ "hilos": 4,
+ "rondas": 4,
+ "hold_s": 0.3,
+ "tandas": [
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 58.66,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 63,
+    "media": 0.462,
+    "p50": 0.458,
+    "p95": 0.514,
+    "max": 0.542
+   },
+   "prestamos": 64,
+   "ok": 63,
+   "errores": {
+    "TargetClosedError": 1
+   },
+   "espera_s": {
+    "n": 63,
+    "media": 9.097,
+    "p50": 2.055,
+    "p95": 32.066,
+    "max": 54.082
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "espera_max_sobre_fifo": 16.73,
+   "fallos_proceso": [],
+   "detalle_errores": [
+    {
+     "acc": "cuenta_a",
+     "hilo": 3,
+     "t0": 1792559492.1701097,
+     "fase": "abrir",
+     "reason": null,
+     "msg": "BrowserType.launch_persistent_context: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> <local>\\ms-playwright\\chromium-1228\\chrome-win64\\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-cl"
+    }
+   ]
+  }
+ ],
+ "fecha": "2026-10-21 00:13"
+}

@@ -1,0 +1,37 @@
+{
+ "filas": [
+  {
+   "modelo": "persistent",
+   "stderr": null,
+   "rep": 0,
+   "arbol": {
+    "python.exe": 1,
+    "node.exe": 1,
+    "chrome.exe": 9
+   },
+   "arbol_muerto_en_s": 0.5,
+   "huerfanos_a_20s": {},
+   "ok": true,
+   "err": null,
+   "reason": null,
+   "recupera_s": 1.055
+  },
+  {
+   "modelo": "persistent",
+   "stderr": null,
+   "rep": 1,
+   "arbol": {
+    "python.exe": 1,
+    "node.exe": 1,
+    "chrome.exe": 9
+   },
+   "arbol_muerto_en_s": 0.35,
+   "huerfanos_a_20s": {},
+   "ok": true,
+   "err": null,
+   "reason": null,
+   "recupera_s": 0.698
+  }
+ ],
+ "fecha": "2026-10-21 01:25"
+}

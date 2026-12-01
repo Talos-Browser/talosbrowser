@@ -1,0 +1,18 @@
+# Fuera del contexto de construccion: entorno local y peso inutil.
+.venv/
+.env
+.env.*
+venv/
+.git/
+.talos/
+dist/
+build/
+bench/
+tests/fixtures/
+**/__pycache__/
+**/*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+talos/captcha/_weights/
+*.pdf

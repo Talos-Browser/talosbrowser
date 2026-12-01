@@ -1,0 +1,305 @@
+{
+ "modelo": "talos-qwen",
+ "paginas": 16,
+ "campos": {
+  "producto": {
+   "presentes": 16,
+   "ok_sin_ancla": 16,
+   "ok_con_ancla": 16,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 0,
+   "ausentes": 0,
+   "inventos_sin_ancla": 0,
+   "inventos_con_ancla": 0,
+   "inventos_rechazados": 0
+  },
+  "precio": {
+   "presentes": 16,
+   "ok_sin_ancla": 16,
+   "ok_con_ancla": 16,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 0,
+   "ausentes": 0,
+   "inventos_sin_ancla": 0,
+   "inventos_con_ancla": 0,
+   "inventos_rechazados": 0
+  },
+  "fecha": {
+   "presentes": 16,
+   "ok_sin_ancla": 16,
+   "ok_con_ancla": 16,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 0,
+   "ausentes": 0,
+   "inventos_sin_ancla": 0,
+   "inventos_con_ancla": 0,
+   "inventos_rechazados": 0
+  },
+  "ciudad": {
+   "presentes": 16,
+   "ok_sin_ancla": 16,
+   "ok_con_ancla": 16,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 0,
+   "ausentes": 0,
+   "inventos_sin_ancla": 0,
+   "inventos_con_ancla": 0,
+   "inventos_rechazados": 0
+  },
+  "vendedor": {
+   "presentes": 16,
+   "ok_sin_ancla": 10,
+   "ok_con_ancla": 10,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 6,
+   "ausentes": 0,
+   "inventos_sin_ancla": 0,
+   "inventos_con_ancla": 0,
+   "inventos_rechazados": 0
+  },
+  "sku": {
+   "presentes": 10,
+   "ok_sin_ancla": 10,
+   "ok_con_ancla": 10,
+   "falso_rechazo": 0,
+   "mal_sin_ancla": 0,
+   "mal_con_ancla": 0,
+   "omite": 0,
+   "ausentes": 6,
+   "inventos_sin_ancla": 3,
+   "inventos_con_ancla": 3,
+   "inventos_rechazados": 0
+  }
+ },
+ "total": {
+  "presentes": 90,
+  "ok_sin_ancla": 84,
+  "ok_con_ancla": 84,
+  "falso_rechazo": 0,
+  "mal_sin_ancla": 0,
+  "mal_con_ancla": 0,
+  "omite": 6,
+  "ausentes": 6,
+  "inventos_sin_ancla": 3,
+  "inventos_con_ancla": 3,
+  "inventos_rechazados": 0
+ },
+ "exactitud_sin_ancla": 0.933,
+ "exactitud_con_ancla": 0.933,
+ "tokens": {
+  "llamadas": 16,
+  "entrada_media": 427.6,
+  "salida_media": 79.2
+ },
+ "latencia_s": {
+  "media": 32.23,
+  "p50": 31.01,
+  "p95": 35.88
+ },
+ "fallos_llamada": 0,
+ "muestra_rechazos": [],
+ "filas": [
+  {
+   "id": "ficha0",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Cafetera Brewa Duo",
+    "precio": "4.604.000",
+    "fecha": "17 de octubre de 2025",
+    "ciudad": "Cartagena",
+    "vendedor": null,
+    "sku": null
+   }
+  },
+  {
+   "id": "ficha1",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Termo Aislor 1L",
+    "precio": "1.180.000 pesos",
+    "fecha": "26/12/2025",
+    "ciudad": "Manizales",
+    "vendedor": "Almacen El Roble",
+    "sku": "ENV-730-Z"
+   }
+  },
+  {
+   "id": "ficha2",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Escritorio Plano 120",
+    "precio": "141.900",
+    "fecha": "2 de enero de 2025",
+    "ciudad": "Medellin",
+    "vendedor": null,
+    "sku": "SK-4200-E"
+   }
+  },
+  {
+   "id": "ficha3",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Cafetera Brewa Duo",
+    "precio": "$56.900",
+    "fecha": "2026-11-15",
+    "ciudad": "Bogota",
+    "vendedor": "Ferreteria Nogal",
+    "sku": "SK-4762-E"
+   }
+  },
+  {
+   "id": "ficha4",
+   "estilo": "lista",
+   "raw": {
+    "producto": "Escritorio Plano 120",
+    "precio": "903.000",
+    "fecha": "28 de mayo de 2026",
+    "ciudad": "Medellin",
+    "vendedor": "Ferreteria Nogal",
+    "sku": "SK-4436-A"
+   }
+  },
+  {
+   "id": "ficha5",
+   "estilo": "lista",
+   "raw": {
+    "producto": "Mochila Trekko 30L",
+    "precio": "3.457.000 pesos",
+    "fecha": "2026-04-21",
+    "ciudad": "Bogota",
+    "vendedor": "Distribuciones Lumen",
+    "sku": "SK-7718-A"
+   }
+  },
+  {
+   "id": "ficha6",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Bicicleta Rondo 21V",
+    "precio": "108.000",
+    "fecha": "26/08/2025",
+    "ciudad": "Barranquilla",
+    "vendedor": null,
+    "sku": null
+   }
+  },
+  {
+   "id": "ficha7",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Ventilador Brisa Max",
+    "precio": "3.162.000",
+    "fecha": "2025-04-14",
+    "ciudad": "Bucaramanga",
+    "vendedor": "Tienda Aurora SAS",
+    "sku": "SK-7459-E"
+   }
+  },
+  {
+   "id": "ficha8",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Licuadora Mixtron 500",
+    "precio": "1.217.000",
+    "fecha": "2026-01-09",
+    "ciudad": "Manizales",
+    "vendedor": "Tienda Aurora SAS",
+    "sku": "SK-4419-E"
+   }
+  },
+  {
+   "id": "ficha9",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Escritorio Plano 120",
+    "precio": "3.039.000 pesos",
+    "fecha": "15/03/2026",
+    "ciudad": "Cali",
+    "vendedor": "Almacen El Roble",
+    "sku": "SK-3525-C"
+   }
+  },
+  {
+   "id": "ficha10",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Reloj Cronis Sport",
+    "precio": "1.573.000 pesos",
+    "fecha": "21/09/2025",
+    "ciudad": "Manizales",
+    "vendedor": "Almacen El Roble",
+    "sku": "ENV-531-X"
+   }
+  },
+  {
+   "id": "ficha11",
+   "estilo": "prosa",
+   "raw": {
+    "producto": "Bicicleta Rondo 21V",
+    "precio": "336.900",
+    "fecha": "2026-12-08",
+    "ciudad": "Manizales",
+    "vendedor": "Importadora Zafiro",
+    "sku": "SK-9520-B"
+   }
+  },
+  {
+   "id": "ficha12",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Silla Ergonet Pro",
+    "precio": "3.945.900 pesos",
+    "fecha": "2025-10-28",
+    "ciudad": "Barranquilla",
+    "vendedor": null,
+    "sku": null
+   }
+  },
+  {
+   "id": "ficha13",
+   "estilo": "lista",
+   "raw": {
+    "producto": "Cafetera Brewa Duo",
+    "precio": "2.059.000",
+    "fecha": "06/05/2026",
+    "ciudad": "Cali",
+    "vendedor": "Tienda Aurora SAS",
+    "sku": "SK-8378-C"
+   }
+  },
+  {
+   "id": "ficha14",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Audifonos Sonik Air",
+    "precio": "$1.168.900",
+    "fecha": "01/08/2026",
+    "ciudad": "Bucaramanga",
+    "vendedor": null,
+    "sku": "SK-2226-D"
+   }
+  },
+  {
+   "id": "ficha15",
+   "estilo": "noticia",
+   "raw": {
+    "producto": "Teclado Keyra Mini",
+    "precio": "1.138.000",
+    "fecha": "15/09/2026",
+    "ciudad": "Medellin",
+    "vendedor": null,
+    "sku": "ENV-232-Y"
+   }
+  }
+ ]
+}

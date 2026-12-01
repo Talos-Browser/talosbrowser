@@ -1,0 +1,1658 @@
+{
+ "login": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/login/",
+   "pages": [
+    {
+     "url": "/base/login/",
+     "title": "Acceso",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Acceso al sistema"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/login/login",
+       "method": "post",
+       "formless": false,
+       "fields": [
+        {
+         "name": "usuario",
+         "id": "usuario",
+         "type": "text",
+         "label": "Usuario",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        },
+        {
+         "name": "<secreto>",
+         "id": "clave",
+         "type": "password",
+         "label": "Clave",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Entrar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 1.8,
+  "paginas": 1,
+  "endpoints": 0,
+  "caracteres": 237,
+  "truncado": false
+ },
+ "spa": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/spa/",
+   "pages": [
+    {
+     "url": "/base/spa/",
+     "title": "Cartera",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Saldo de cartera"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "",
+       "method": "get",
+       "formless": true,
+       "fields": [
+        {
+         "name": "",
+         "id": "doc",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": true
+    }
+   ],
+   "endpoints": [
+    {
+     "method": "GET",
+     "url": "/base/spa/api?doc",
+     "query_params": [
+      "doc"
+     ],
+     "body_type": "",
+     "body_keys": [],
+     "response_type": "json",
+     "shape": {
+      "saldo": "string",
+      "mora": "string",
+      "ultimo": "string"
+     },
+     "status": 200,
+     "pages": [
+      "/base/spa/ → resultado"
+     ]
+    }
+   ],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 2.7,
+  "paginas": 1,
+  "endpoints": 1,
+  "caracteres": 413,
+  "truncado": false
+ },
+ "paginada": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/paginada/",
+   "pages": [
+    {
+     "url": "/base/paginada/",
+     "title": "Expedientes",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Expedientes"
+     ],
+     "nav": [
+      {
+       "texto": "Siguiente »",
+       "url": "/base/paginada/lista?p={p}"
+      }
+     ],
+     "forms": [],
+     "tables": [
+      [
+       "Código",
+       "Asunto",
+       "Estado"
+      ]
+     ],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/paginada/lista?p={p}",
+     "title": "Expedientes",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Expedientes"
+     ],
+     "nav": [
+      {
+       "texto": "« Anterior",
+       "url": "/base/paginada/lista?p={p}"
+      },
+      {
+       "texto": "Siguiente »",
+       "url": "/base/paginada/lista?p={p}"
+      }
+     ],
+     "forms": [],
+     "tables": [
+      [
+       "Código",
+       "Asunto",
+       "Estado"
+      ]
+     ],
+     "iframes": [],
+     "desde": "/base/paginada/",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 1.8,
+  "paginas": 2,
+  "endpoints": 0,
+  "caracteres": 319,
+  "truncado": false
+ },
+ "iframe": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/iframe/",
+   "pages": [
+    {
+     "url": "/base/iframe/",
+     "title": "Portal",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Portal de consultas"
+     ],
+     "nav": [],
+     "forms": [],
+     "tables": [],
+     "iframes": [
+      "/base/iframe/marco"
+     ],
+     "desde": "",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/iframe/marco",
+     "title": "Marco",
+     "depth": 0,
+     "via": "iframe",
+     "status": 200,
+     "headings": [],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/iframe/marco",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/iframe/",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/iframe/marco?documento={documento}",
+     "title": "Marco",
+     "depth": 1,
+     "via": "busqueda",
+     "status": 200,
+     "headings": [],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/iframe/marco",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/iframe/marco",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 5.9,
+  "paginas": 3,
+  "endpoints": 0,
+  "caracteres": 519,
+  "truncado": false
+ },
+ "asistente": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/asistente/",
+   "pages": [
+    {
+     "url": "/base/asistente/",
+     "title": "Asistente",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Asistente de trámites",
+      "Paso 1 de 3",
+      "Paso 2 de 3",
+      "Paso 3 de 3"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "",
+       "method": "get",
+       "formless": true,
+       "fields": [
+        {
+         "name": "",
+         "id": "tipo",
+         "type": "select",
+         "label": "Tipo de trámite",
+         "placeholder": "",
+         "required": false,
+         "options": [
+          "—",
+          "Certificado de existencia",
+          "Estado de cuenta",
+          "Paz y salvo"
+         ]
+        },
+        {
+         "name": "",
+         "id": "doc",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Continuar",
+        "Continuar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 2.5,
+  "paginas": 1,
+  "endpoints": 0,
+  "caracteres": 373,
+  "truncado": false
+ },
+ "ficha": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/ficha/",
+   "pages": [
+    {
+     "url": "/base/ficha/",
+     "title": "ficha",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/ficha/",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/ficha/?documento={documento}",
+     "title": "ficha",
+     "depth": 1,
+     "via": "busqueda",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/ficha/?documento={documento}",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/ficha/",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 4.5,
+  "paginas": 2,
+  "endpoints": 0,
+  "caracteres": 462,
+  "truncado": false
+ },
+ "shadow": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/shadow/",
+   "pages": [
+    {
+     "url": "/base/shadow/",
+     "title": "shadow",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/shadow/",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/shadow/?documento={documento}",
+     "title": "shadow",
+     "depth": 1,
+     "via": "busqueda",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/shadow/?documento={documento}",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/shadow/",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 4.6,
+  "paginas": 2,
+  "endpoints": 0,
+  "caracteres": 468,
+  "truncado": false
+ },
+ "profundo": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/profundo/",
+   "pages": [
+    {
+     "url": "/base/profundo/",
+     "title": "Sede electrónica",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Sede electrónica"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/tramites/",
+     "title": "Trámites",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Trámites"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/consultas/",
+     "title": "Consultas",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Consultas"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/pagos/",
+     "title": "Pagos y recaudo",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Pagos y recaudo"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/normas/",
+     "title": "Normatividad",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Normatividad"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/atencion/",
+     "title": "Atención al ciudadano",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Atención al ciudadano"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/profundo/atencion/mensaje",
+       "method": "post",
+       "formless": false,
+       "fields": [
+        {
+         "name": "m",
+         "id": "m",
+         "type": "text",
+         "label": "Mensaje",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Enviar mensaje"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/transparencia/",
+     "title": "Transparencia",
+     "depth": 1,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Transparencia"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/tramites/licencia",
+     "title": "Solicitud",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Solicitud de trámite"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/profundo/tramites/radicar",
+       "method": "post",
+       "formless": false,
+       "fields": [
+        {
+         "name": "docs",
+         "id": "docs",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Radicar solicitud"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/tramites/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/tramites/pazysalvo",
+     "title": "Solicitud",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Solicitud de trámite"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/profundo/tramites/radicar",
+       "method": "post",
+       "formless": false,
+       "fields": [
+        {
+         "name": "docs",
+         "id": "docs",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Radicar solicitud"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/tramites/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/consultas/licencias",
+     "title": "Consulta de licencias",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Consulta de licencias"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "",
+       "method": "get",
+       "formless": true,
+       "fields": [
+        {
+         "name": "",
+         "id": "doc",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/consultas/",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/profundo/consultas/multas",
+     "title": "Consulta de multas de tránsito",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Consulta de multas de tránsito"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "",
+       "method": "get",
+       "formless": true,
+       "fields": [
+        {
+         "name": "",
+         "id": "doc",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/consultas/",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/profundo/consultas/predios",
+     "title": "Consulta de predios",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Consulta de predios"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "",
+       "method": "get",
+       "formless": true,
+       "fields": [
+        {
+         "name": "",
+         "id": "doc",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/consultas/",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/profundo/consultas/contratos",
+     "title": "Contratos",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Contratos"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [
+      [
+       "Código",
+       "Objeto",
+       "Estado"
+      ]
+     ],
+     "iframes": [],
+     "desde": "/base/profundo/consultas/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/pagos/recibo",
+     "title": "Página",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Documento"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/pagos/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/normas/acuerdo-12",
+     "title": "Página",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Documento"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/normas/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/normas/decreto-7",
+     "title": "Página",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Documento"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/normas/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/transparencia/licencias",
+     "title": "Licencias otorgadas",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Licencias otorgadas"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [
+      [
+       "Expediente",
+       "Estado"
+      ]
+     ],
+     "iframes": [],
+     "desde": "/base/profundo/transparencia/",
+     "consulta_probada": false
+    },
+    {
+     "url": "/base/profundo/transparencia/presupuesto",
+     "title": "Página",
+     "depth": 2,
+     "via": "enlace",
+     "status": 200,
+     "headings": [
+      "Documento"
+     ],
+     "nav": [
+      {
+       "texto": "Trámites",
+       "url": "/base/profundo/tramites/"
+      },
+      {
+       "texto": "Consultas",
+       "url": "/base/profundo/consultas/"
+      },
+      {
+       "texto": "Pagos y recaudo",
+       "url": "/base/profundo/pagos/"
+      },
+      {
+       "texto": "Normatividad",
+       "url": "/base/profundo/normas/"
+      },
+      {
+       "texto": "Atención al ciudadano",
+       "url": "/base/profundo/atencion/"
+      },
+      {
+       "texto": "Transparencia",
+       "url": "/base/profundo/transparencia/"
+      }
+     ],
+     "forms": [],
+     "tables": [],
+     "iframes": [],
+     "desde": "/base/profundo/transparencia/",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [
+    {
+     "method": "GET",
+     "url": "/base/profundo/api/licencias?doc",
+     "query_params": [
+      "doc"
+     ],
+     "body_type": "",
+     "body_keys": [],
+     "response_type": "json",
+     "shape": {
+      "dato": "string",
+      "vence": "string"
+     },
+     "status": 200,
+     "pages": [
+      "/base/profundo/consultas/licencias → resultado"
+     ]
+    },
+    {
+     "method": "GET",
+     "url": "/base/profundo/api/multas?doc",
+     "query_params": [
+      "doc"
+     ],
+     "body_type": "",
+     "body_keys": [],
+     "response_type": "json",
+     "shape": {
+      "dato": "string",
+      "vence": "string"
+     },
+     "status": 200,
+     "pages": [
+      "/base/profundo/consultas/multas → resultado"
+     ]
+    },
+    {
+     "method": "GET",
+     "url": "/base/profundo/api/predios?doc",
+     "query_params": [
+      "doc"
+     ],
+     "body_type": "",
+     "body_keys": [],
+     "response_type": "json",
+     "shape": {
+      "dato": "string",
+      "vence": "string"
+     },
+     "status": 200,
+     "pages": [
+      "/base/profundo/consultas/predios → resultado"
+     ]
+    }
+   ],
+   "skipped": [
+    {
+     "url": "/base/profundo/pagos/pagar",
+     "motivo": "destructivo"
+    }
+   ],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 20.3,
+  "paginas": 18,
+  "endpoints": 3,
+  "caracteres": 3031,
+  "truncado": false
+ },
+ "destructivo": {
+  "manual": {
+   "origin": "http://127.0.0.1:PORT",
+   "start_url": "/base/destructivo/",
+   "pages": [
+    {
+     "url": "/base/destructivo/",
+     "title": "destructivo",
+     "depth": 0,
+     "via": "inicio",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/destructivo/",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [],
+     "iframes": [],
+     "desde": "",
+     "consulta_probada": true
+    },
+    {
+     "url": "/base/destructivo/?documento={documento}",
+     "title": "destructivo",
+     "depth": 1,
+     "via": "busqueda",
+     "status": 200,
+     "headings": [
+      "Consulta"
+     ],
+     "nav": [],
+     "forms": [
+      {
+       "id": "",
+       "name": "",
+       "action": "/base/destructivo/",
+       "method": "get",
+       "formless": false,
+       "fields": [
+        {
+         "name": "documento",
+         "id": "documento",
+         "type": "text",
+         "label": "Número de documento",
+         "placeholder": "",
+         "required": false,
+         "options": []
+        }
+       ],
+       "buttons": [
+        "Consultar"
+       ]
+      }
+     ],
+     "tables": [
+      [
+       "Documento",
+       "Nombre",
+       "Estado",
+       "Vence"
+      ]
+     ],
+     "iframes": [],
+     "desde": "/base/destructivo/",
+     "consulta_probada": false
+    }
+   ],
+   "endpoints": [],
+   "skipped": [],
+   "truncated": false,
+   "summary": null,
+   "usage": null,
+   "version": 1
+  },
+  "segundos": 4.3,
+  "paginas": 2,
+  "endpoints": 0,
+  "caracteres": 524,
+  "truncado": false
+ }
+}

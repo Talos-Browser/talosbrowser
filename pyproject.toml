@@ -1,0 +1,131 @@
+[build-system]
+requires = ["hatchling>=1.27"]   # 1.27 es la primera con PEP 639 (license = SPDX, license-files)
+build-backend = "hatchling.build"
+
+[project]
+name = "talosbrowser"
+version = "0.2.0"
+description = "Browser automation for scraping and verification: JSON recipes with a deterministic runtime, an extraction ladder (optional LLM), text captcha solving, a shared browser/HTTP session and verifiable evidence."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Cristian Camilo Robledo Cuellar", email = "cristiancamilorobledo@gmail.com" }]
+keywords = ["web-scraping", "automation", "playwright", "browser-automation", "captcha", "recipes", "verification", "evidence"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Internet :: WWW/HTTP :: Browsers",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Intended Audience :: Developers",
+  "Development Status :: 4 - Beta",
+]
+dependencies = [
+  "playwright>=1.61,<1.66",   # medido: 1.61.0 y 1.65.2 (suite completa); usa internos de Playwright que cambian entre menores
+  "pydantic>=2.6",
+  # Firma Ed25519 de la evidencia, sellado de perfiles (AES-GCM), TLS local y sello de tiempo. Apache-2.0/BSD.
+  "cryptography>=42.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/talos-browser/talosbrowser"
+Repository = "https://github.com/talos-browser/talosbrowser"
+Issues = "https://github.com/talos-browser/talosbrowser/issues"
+Changelog = "https://github.com/talos-browser/talosbrowser/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+# Modelo de visión/extracción sobre cualquier endpoint OpenAI-compatible (Ollama/Qwen, DashScope, OpenAI, vLLM...).
+vision = ["openai>=1.40"]
+# Modelo nativo de Claude (AnthropicModel, SDK oficial; Apache-2.0, verificado en sus metadatos con 2.1.0; ver NOTICE).
+anthropic = ["anthropic>=2.1"]
+# OCR clásico, sin LLM, para captcha de texto limpio.
+ocr = ["pytesseract>=0.3.10", "opencv-python-headless>=4.9", "numpy>=1.26"]
+# Servicios de resolución de captcha (reCAPTCHA/hCaptcha).
+service = ["httpx>=0.27"]
+# Fast-path HTTP: extrae SIN navegador cuando el sitio es HTML estático (GET). 7-14x más rápido (medido contra un servidor local con 100 ms de latencia).
+# curl_cffi impersona el fingerprint TLS/HTTP2 de Chrome real (evita el bloqueo por JA3/JA4); httpx de respaldo.
+# brotli (MIT) y zstandard (BSD-3-Clause; en Python 3.14+ zstd es de la biblioteca estándar) son los decodificadores de
+# Content-Encoding br y zstd: con ellos Talos descomprime en Python y detecta un cuerpo truncado también con curl_cffi
+# (sin ellos libcurl descomprime por dentro y un gzip/deflate truncado no se detecta). Verificado en sus metadatos
+# (brotli 1.2.1, zstandard 0.25.0); ver NOTICE. brotli >= 1.2 por ``output_buffer_limit``: sin él una bomba br se
+# infla de un paso.
+fast = ["curl_cffi>=0.7", "selectolax>=0.3.21", "lxml>=5.0", "httpx>=0.27", "brotli>=1.2",
+        "zstandard>=0.22; python_version < '3.14'"]
+# read(): cualquier URL -> markdown limpio (Firecrawl /scrape, self-hosted + determinista). trafilatura
+# (Apache-2.0) para contenido principal + markdownify (MIT) para página completa. Recomendado con [fast]
+# (selectolax da harvest_links y el walker de respaldo). PROHIBIDO html2text (GPLv3) y PyMuPDF (AGPL) — para que quien use Talos bajo Apache-2.0 no herede copyleft.
+read = ["trafilatura>=1.9,<3", "markdownify>=0.13"]
+# PDF -> texto: pypdf (BSD-3) capa de texto para PDFs nativos; los ESCANEADOS van por el seam `ocr` LOCAL
+# (por ejemplo LegereOCR, que se instala aparte desde su repositorio; ver docs/GUIA.md), nada de OCR en la nube. PROHIBIDO PyMuPDF/fitz (AGPL): no se hereda copyleft.
+pdf = ["pypdf>=6.19.0"]     # >=6.19.0: cierra 14 avisos PYSEC-2026 de DoS con un PDF hostil (varios al extraer texto, lo que hace talos.pdf)
+# Detector de objetos self-hosted (YOLOX/ONNX, CPU) — Tier-1 del grid reCAPTCHA (runtime ONNX
+# puro; NO torch/ultralytics). Pesos gestionados por talos.captcha.objectdet (descarga sha256-verificada).
+detector = ["onnxruntime>=1.16", "numpy>=1.26", "opencv-python-headless>=4.9"]
+# Servidor MCP (`talos mcp` / `python -m talos.mcp`): read, run_recipe, list_recipes por stdio. SDK oficial `mcp`
+# (MIT; sus dependencias son MIT/BSD/Apache-2.0/PSF, ver NOTICE). Probado con mcp 2.3.0.
+mcp = ["mcp>=1.9"]
+# Resiliencia de lote de ESCRITURA: el watchdog por-ítem mata el subárbol de Chromium si se pasa del
+# presupuesto (nada cuelga). Sin psutil DEGRADA limpio a los timeouts por-acción (no mata, solo avisa).
+batch = ["psutil>=5.9", "httpx>=0.27"]
+# Sello de tiempo RFC 3161 del registro de evidencia (Config.provenance_tsa_url). rfc3161-client (Apache-2.0, Trail of
+# Bits) >= 1.0.6: corrige CVE-2026-33753. La petición a la TSA sale por el egreso de Talos (necesita [fast]).
+tsa = ["rfc3161-client>=1.0.6"]
+# WARC/1.1 de la petición y la respuesta HTTP de la evidencia (Config.evidence_warc). warcio (Apache-2.0, Webrecorder).
+warc = ["warcio>=1.8"]
+# Spans OpenTelemetry run_recipe -> paso -> fetch (Config.otel=True). Solo la API (Apache-2.0): el SDK y el exportador
+# los elige quien integra. Apagado, Talos no importa opentelemetry.
+otel = ["opentelemetry-api>=1.20"]
+# hypothesis (MPL-2.0) solo corre en las pruebas de propiedades; el paquete no lo importa ni lo distribuye.
+dev = ["pytest>=8.0", "Pillow>=10.0", "hypothesis>=6.100"]
+# Referencia de API generada del código y los docstrings (`python docs/generar_api.py` -> docs/api/, no se versiona). pdoc
+# es MIT-0 (verificado en sus metadatos, 16.0.0); trae Jinja2 (BSD-3), MarkupSafe (BSD-3), Pygments (BSD-2), markdown2 (MIT).
+docs = ["pdoc>=16"]
+all = ["talosbrowser[vision,anthropic,ocr,service,detector,fast,batch,read,pdf]"]
+
+[project.scripts]
+talos = "talos.cli:main"
+
+# Los pesos que el detector descarga en tiempo de ejecución (objectdet._weights_dir: junto al paquete si se puede
+# escribir) no viajan en ningún artefacto (yolox_s.onnx pesa 36 MB): cada instalación los baja y verifica su sha256.
+[tool.hatch.build]
+exclude = ["/talos/captcha/_weights"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["talos"]
+
+# El sdist lleva el codigo, las pruebas (que importan de bench/) y los documentos de licencia.
+[tool.hatch.build.targets.sdist]
+include = ["/talos", "/tests", "/bench", "/examples", "/README.md", "/LICENSE", "/NOTICE", "/pyproject.toml"]
+exclude = ["/bench/resultados*"]
+
+# Análisis estático reproducible (solo herramientas de desarrollo, no son dependencias):
+#   python -m mypy talos
+#   ruff check talos --no-cache
+# Los avisos de mypy que quedan se revisaron uno a uno y no son bugs (módulos de otra plataforma, atributos que la
+# biblioteca estándar no declara); callarlos pediría reescribir lógica.
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = ["talos"]
+
+[tool.ruff.lint]
+select = ["F", "E9", "B", "PLE", "PLW"]
+ignore = [
+    "B023",    # falso positivo: los closures se usan dentro de la misma iteración
+    "B905",    # los zip sin strict= truncan a propósito
+    "B904",    # el _StepError nuevo ya lleva su propio mensaje; el contexto implícito basta
+    "B010",    # setattr con constante en talos.py: deliberado
+    "B027",    # Source.submit es un gancho opcional con cuerpo vacío a propósito
+    "PLW0603", # globales de caché perezosa (modelo por defecto, métricas, curl)
+    "PLW2901", # reasignar la variable del for para normalizar (line.strip()) es intencional
+    "PLW0108", # lambda explícita por claridad
+    "PLW1510", # subprocess.run: el returncode se revisa a mano (icacls)
+]

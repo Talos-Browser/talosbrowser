@@ -1,0 +1,4 @@
+FROM qwen2.5:1.5b-instruct
+PARAMETER num_thread 1
+PARAMETER num_ctx 8192
+PARAMETER temperature 0

@@ -1,0 +1,61 @@
+{
+ "procs": 4,
+ "hilos": 4,
+ "rondas": 4,
+ "hold_s": 0.3,
+ "justo": true,
+ "modelo": "driver",
+ "via": "directo",
+ "tandas": [
+  {
+   "via": "directo",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 43.67,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 63,
+    "media": 0.446,
+    "p50": 0.437,
+    "p95": 0.513,
+    "max": 0.559
+   },
+   "prestamos": 64,
+   "ok": 63,
+   "errores": {
+    "TargetClosedError": 1
+   },
+   "espera_s": {
+    "n": 63,
+    "media": 8.96,
+    "p50": 9.127,
+    "p95": 12.645,
+    "max": 12.854
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "espera_max_sobre_fifo": 4.12,
+   "fallos_proceso": [],
+   "detalle_errores": [
+    {
+     "acc": "cuenta_a",
+     "hilo": 0,
+     "t0": 1792561386.218336,
+     "fase": "abrir",
+     "reason": null,
+     "msg": "BrowserType.launch_persistent_context: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> <local>\\ms ... store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --headless=new --disable-blink-features=AutomationControlled --user-data-dir=<temp>\\talos_conc_5njcntop\\perfiles\\cuenta_a --remote-debugging-pipe about:blank\n  - <launched> pid=41424\n  - [pid=41424] <gracefully close start>\n  - [pid=41424] <kill>\n  - [pid=41424] <will force kill>\n  - [pid=41424] taskkill stderr: ERROR: The process \"41424\" not found.\n  - [pid=41424] <process did exit: exitCode=21, signal=null>\n  - [pid=41424] starting temporary directories cleanup\n  - [pid=41424] finished temporary directories cleanup\n  - [pid=41424] <gracefully close end>\n"
+    }
+   ]
+  }
+ ],
+ "fecha": "2026-10-21 00:44"
+}

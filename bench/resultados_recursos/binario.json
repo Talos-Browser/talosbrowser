@@ -1,0 +1,101 @@
+[
+ {
+  "chrome_uss": 71.2,
+  "chrome_priv": 106.3,
+  "node_uss": 92.0,
+  "commit_mb": -127.5,
+  "n_proc": 4,
+  "hilos": 119,
+  "handles": 1517,
+  "lanz_s": 0.74,
+  "commit_residual_mb": 806.1,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "gpu-process": 1,
+   "utility": 1,
+   "renderer": 1
+  },
+  "uss_min_max": [
+   70.9,
+   71.8
+  ],
+  "nombre": "headless-shell",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 98.0,
+  "chrome_priv": 162.3,
+  "node_uss": 91.9,
+  "commit_mb": -300.7,
+  "n_proc": 7,
+  "hilos": 194,
+  "handles": 2664,
+  "lanz_s": 0.99,
+  "commit_residual_mb": 510.6,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 2
+  },
+  "uss_min_max": [
+   97.0,
+   99.2
+  ],
+  "nombre": "talos NEW (chrome completo --headless=new)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 97.4,
+  "chrome_priv": 160.1,
+  "node_uss": 91.7,
+  "commit_mb": 342.9,
+  "n_proc": 7,
+  "hilos": 188,
+  "handles": 2641,
+  "lanz_s": 1.0,
+  "commit_residual_mb": -767.8,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 3,
+   "renderer": 2
+  },
+  "uss_min_max": [
+   97.1,
+   101.4
+  ],
+  "nombre": "talos INVISIBLE (headed fuera de pantalla)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 95.2,
+  "chrome_priv": 160.3,
+  "node_uss": 91.8,
+  "commit_mb": 39.0,
+  "n_proc": 8,
+  "hilos": 196,
+  "handles": 2796,
+  "lanz_s": 1.07,
+  "commit_residual_mb": 237.8,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 2
+  },
+  "uss_min_max": [
+   94.9,
+   95.6
+  ],
+  "nombre": "headed VISIBLE (sin flags de ocultar)",
+  "reps": 5
+ }
+]

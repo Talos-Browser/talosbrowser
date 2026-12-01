@@ -1,0 +1,95 @@
+{
+ "schema_y_formato": [
+  {
+   "etiqueta": "schema=completo formato=json_object",
+   "paginas": 10,
+   "exactitud": 0.947,
+   "inventos": 2,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 428.5,
+   "tokens_salida_media": 80.8,
+   "latencia_media_s": 24.6,
+   "errores": []
+  },
+  {
+   "etiqueta": "schema=completo formato=json_schema",
+   "paginas": 10,
+   "exactitud": 0.947,
+   "inventos": 2,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 428.5,
+   "tokens_salida_media": 80.8,
+   "latencia_media_s": 27.42,
+   "errores": []
+  },
+  {
+   "etiqueta": "schema=compacto formato=json_object",
+   "paginas": 10,
+   "exactitud": 0.877,
+   "inventos": 1,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 233.5,
+   "tokens_salida_media": 78.4,
+   "latencia_media_s": 32.1,
+   "errores": []
+  },
+  {
+   "etiqueta": "schema=compacto formato=json_schema",
+   "paginas": 10,
+   "exactitud": 0.877,
+   "inventos": 1,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 233.5,
+   "tokens_salida_media": 78.4,
+   "latencia_media_s": 29.08,
+   "errores": []
+  }
+ ],
+ "truncado": [
+  {
+   "etiqueta": "truncado=cabeza",
+   "paginas": 6,
+   "exactitud": 0.0,
+   "inventos": 0,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 1028.8,
+   "tokens_salida_media": 41.0,
+   "latencia_media_s": 40.94,
+   "errores": []
+  },
+  {
+   "etiqueta": "truncado=ventana_anclas",
+   "paginas": 6,
+   "exactitud": 0.485,
+   "inventos": 0,
+   "ausentes": 3,
+   "fallos_parseo": 0,
+   "tokens_entrada_media": 911.0,
+   "tokens_salida_media": 60.8,
+   "latencia_media_s": 40.63,
+   "errores": []
+  }
+ ],
+ "anclas": [
+  "ciudad",
+  "fecha",
+  "oferta",
+  "precio",
+  "producto",
+  "publicacion",
+  "sku",
+  "vendedor",
+  "venta"
+ ],
+ "max_chars": 3000,
+ "largas_longitud_media_chars": 17961,
+ "cobertura_del_recorte": {
+  "cabeza": 0.0,
+  "ventana_anclas": 0.545
+ }
+}

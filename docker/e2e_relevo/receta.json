@@ -1,0 +1,44 @@
+{
+  "name": "consulta_e2e",
+  "start_url": "http://127.0.0.1:8800/form",
+  "identity": "cuenta_e2e",
+  "requires_captcha": true,
+  "params": [],
+  "logged_in_when": null,
+  "blocked_when": null,
+  "confirm_field": null,
+  "result_is_pdf": false,
+  "login_steps": [],
+  "steps": [
+    {
+      "action": "goto",
+      "url": "http://127.0.0.1:8800/form"
+    },
+    {
+      "action": "fill",
+      "target": "Documento",
+      "value": "{query}"
+    },
+    {
+      "action": "click",
+      "target": "Consultar"
+    }
+  ],
+  "fields": [
+    {
+      "name": "estado",
+      "selector": "#estado"
+    },
+    {
+      "name": "doc",
+      "selector": "#rdoc"
+    }
+  ],
+  "pagination": null,
+  "transport": null,
+  "submit_gate": null,
+  "param_patterns": null,
+  "meta": {},
+  "format_version": 1,
+  "revision": 0
+}

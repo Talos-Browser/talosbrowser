@@ -1,0 +1,38 @@
+{
+ "workers": 4,
+ "filas": [
+  {
+   "modelo": "persistent",
+   "arbol": {
+    "python.exe": 1,
+    "node.exe": 4,
+    "chrome.exe": 29
+   },
+   "arbol_muerto_en_s": 1.45,
+   "huerfanos_a_30s": {},
+   "siguiente_lote": {
+    "items": 16,
+    "ok": 16,
+    "items_s": 1.651,
+    "errores": []
+   }
+  },
+  {
+   "modelo": "driver",
+   "arbol": {
+    "python.exe": 1,
+    "node.exe": 1,
+    "chrome.exe": 12
+   },
+   "arbol_muerto_en_s": 1.66,
+   "huerfanos_a_30s": {},
+   "siguiente_lote": {
+    "items": 16,
+    "ok": 16,
+    "items_s": 2.747,
+    "errores": []
+   }
+  }
+ ],
+ "fecha": "2026-10-21 01:18"
+}

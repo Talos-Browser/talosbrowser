@@ -1,0 +1,77 @@
+{
+ "portal": "profundo",
+ "segundos": 0.0,
+ "llamadas": 1,
+ "tokens_entrada": 1287,
+ "tokens_salida": 696,
+ "segundos_del_modelo": 13.5,
+ "resumen": {
+  "que_hace": "El sitio es una sede electrónica que permite a los ciudadanos realizar trámites, consultas, pagos y acceder a normatividad e información de transparencia.",
+  "secciones": [
+   {
+    "ruta": "/base/profundo/tramites/",
+    "para_que": "Gestión de trámites administrativos, incluyendo solicitudes de licencia y paz y salvo."
+   },
+   {
+    "ruta": "/base/profundo/consultas/",
+    "para_que": "Realización de consultas sobre licencias, multas de tránsito, predios y visualización de contratos."
+   },
+   {
+    "ruta": "/base/profundo/pagos/",
+    "para_que": "Gestión de pagos y recaudo."
+   },
+   {
+    "ruta": "/base/profundo/normas/",
+    "para_que": "Acceso a la normatividad vigente, como acuerdos y decretos."
+   },
+   {
+    "ruta": "/base/profundo/atencion/",
+    "para_que": "Canal de atención al ciudadano para el envío de mensajes."
+   },
+   {
+    "ruta": "/base/profundo/transparencia/",
+    "para_que": "Publicación de información sobre licencias otorgadas y presupuesto."
+   }
+  ],
+  "formularios": [
+   {
+    "donde": "/base/profundo/atencion/",
+    "consulta": "Envío de un mensaje de texto por parte del ciudadano."
+   },
+   {
+    "donde": "/base/profundo/tramites/licencia",
+    "consulta": "Radicación de solicitud de trámite ingresando el número de documento."
+   },
+   {
+    "donde": "/base/profundo/tramites/pazysalvo",
+    "consulta": "Radicación de solicitud de trámite ingresando el número de documento."
+   },
+   {
+    "donde": "/base/profundo/consultas/licencias",
+    "consulta": "Consulta de estado de licencias mediante número de documento."
+   },
+   {
+    "donde": "/base/profundo/consultas/multas",
+    "consulta": "Consulta de multas de tránsito mediante número de documento."
+   },
+   {
+    "donde": "/base/profundo/consultas/predios",
+    "consulta": "Consulta de información de predios mediante número de documento."
+   }
+  ],
+  "endpoints": [
+   {
+    "endpoint": "GET /base/profundo/api/licencias?doc",
+    "devuelve": "JSON con datos de la licencia y fecha de vencimiento."
+   },
+   {
+    "endpoint": "GET /base/profundo/api/multas?doc",
+    "devuelve": "JSON con datos de las multas y fecha de vencimiento."
+   },
+   {
+    "endpoint": "GET /base/profundo/api/predios?doc",
+    "devuelve": "JSON con datos de los predios y fecha de vencimiento."
+   }
+  ]
+ }
+}

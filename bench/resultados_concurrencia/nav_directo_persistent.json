@@ -1,0 +1,50 @@
+{
+ "procs": 4,
+ "hilos": 4,
+ "rondas": 4,
+ "hold_s": 0.3,
+ "justo": false,
+ "modelo": "persistent",
+ "via": "directo",
+ "tandas": [
+  {
+   "via": "directo",
+   "modelo": "persistent",
+   "rep": 0,
+   "s": 51.11,
+   "inicios_sitio": {
+    "cuenta_a": 0,
+    "cuenta_b": 0
+   },
+   "uso_perfil_s": {
+    "n": 64,
+    "media": 0.475,
+    "p50": 0.439,
+    "p95": 0.512,
+    "max": 1.615
+   },
+   "prestamos": 64,
+   "ok": 64,
+   "errores": {},
+   "espera_s": {
+    "n": 64,
+    "media": 8.241,
+    "p50": 3.32,
+    "p95": 29.523,
+    "max": 39.211
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "espera_max_sobre_fifo": 11.79,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  }
+ ],
+ "fecha": "2026-10-21 00:46"
+}

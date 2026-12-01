@@ -1,0 +1,192 @@
+{
+ "banco": "WebVoyager (MinorJerry/WebVoyager, Apache-2.0)",
+ "semilla": 20261022,
+ "por_sitio": 2,
+ "total_banco": 643,
+ "por_tipo": {
+  "dato": 23,
+  "estado": 7
+ },
+ "tareas": [
+  {
+   "id": "Allrecipes--12",
+   "sitio": "Allrecipes",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Allrecipes--22",
+   "sitio": "Allrecipes",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Amazon--11",
+   "sitio": "Amazon",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Amazon--7",
+   "sitio": "Amazon",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Apple--18",
+   "sitio": "Apple",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "Apple--28",
+   "sitio": "Apple",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "ArXiv--12",
+   "sitio": "ArXiv",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "ArXiv--18",
+   "sitio": "ArXiv",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "BBC News--10",
+   "sitio": "BBC News",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "BBC News--0",
+   "sitio": "BBC News",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Booking--4",
+   "sitio": "Booking",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Booking--1",
+   "sitio": "Booking",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Cambridge Dictionary--3",
+   "sitio": "Cambridge Dictionary",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Cambridge Dictionary--10",
+   "sitio": "Cambridge Dictionary",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Coursera--4",
+   "sitio": "Coursera",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Coursera--31",
+   "sitio": "Coursera",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "ESPN--43",
+   "sitio": "ESPN",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "ESPN--2",
+   "sitio": "ESPN",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "GitHub--33",
+   "sitio": "GitHub",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "GitHub--19",
+   "sitio": "GitHub",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Flights--3",
+   "sitio": "Google Flights",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Flights--9",
+   "sitio": "Google Flights",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Map--4",
+   "sitio": "Google Map",
+   "tipo": "estado",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Map--40",
+   "sitio": "Google Map",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Search--22",
+   "sitio": "Google Search",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Google Search--37",
+   "sitio": "Google Search",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Huggingface--41",
+   "sitio": "Huggingface",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "Huggingface--22",
+   "sitio": "Huggingface",
+   "tipo": "dato",
+   "ref_tipo": "possible"
+  },
+  {
+   "id": "Wolfram Alpha--2",
+   "sitio": "Wolfram Alpha",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  },
+  {
+   "id": "Wolfram Alpha--24",
+   "sitio": "Wolfram Alpha",
+   "tipo": "dato",
+   "ref_tipo": "golden"
+  }
+ ]
+}

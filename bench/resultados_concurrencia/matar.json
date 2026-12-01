@@ -1,0 +1,53 @@
+{
+ "filas": [
+  {
+   "que": "lease",
+   "rep": 0,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.466,
+   "inicios_sitio": 1
+  },
+  {
+   "que": "lease",
+   "rep": 1,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.521,
+   "inicios_sitio": 1
+  },
+  {
+   "que": "lease",
+   "rep": 2,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.475,
+   "inicios_sitio": 1
+  },
+  {
+   "que": "login",
+   "rep": 0,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.331,
+   "inicios_sitio": 1
+  },
+  {
+   "que": "login",
+   "rep": 1,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.409,
+   "inicios_sitio": 1
+  },
+  {
+   "que": "login",
+   "rep": 2,
+   "ok": true,
+   "err": null,
+   "recupera_s": 0.413,
+   "inicios_sitio": 1
+  }
+ ],
+ "fecha": "2026-10-21 00:08"
+}

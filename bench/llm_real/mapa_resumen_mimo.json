@@ -1,0 +1,125 @@
+{
+ "portal": "profundo",
+ "segundos": 0.0,
+ "llamadas": 1,
+ "tokens_entrada": 1373,
+ "tokens_salida": 966,
+ "segundos_del_modelo": 12.4,
+ "resumen": {
+  "que_hace": "Sitio de una sede electrónica que ofrece trámites, consultas, pagos y recaudo, normatividad, atención al ciudadano y transparencia. Permite radicar solicitudes de trámite, consultar licencias, multas de tránsito y predios por número de documento, y enviar mensajes de atención.",
+  "secciones": [
+   {
+    "ruta": "/base/profundo/",
+    "para_que": "Página principal de la sede electrónica"
+   },
+   {
+    "ruta": "/base/profundo/tramites/",
+    "para_que": "Acceso a trámites (licencia, paz y salvo)"
+   },
+   {
+    "ruta": "/base/profundo/consultas/",
+    "para_que": "Acceso a consultas de licencias, multas, predios y contratos"
+   },
+   {
+    "ruta": "/base/profundo/pagos/",
+    "para_que": "Pagos y recaudo"
+   },
+   {
+    "ruta": "/base/profundo/normas/",
+    "para_que": "Normatividad (acuerdo-12, decreto-7)"
+   },
+   {
+    "ruta": "/base/profundo/atencion/",
+    "para_que": "Atención al ciudadano con formulario de mensaje"
+   },
+   {
+    "ruta": "/base/profundo/transparencia/",
+    "para_que": "Transparencia (licencias otorgadas, presupuesto)"
+   },
+   {
+    "ruta": "/base/profundo/tramites/licencia",
+    "para_que": "Solicitud de trámite de licencia"
+   },
+   {
+    "ruta": "/base/profundo/tramites/pazysalvo",
+    "para_que": "Solicitud de trámite de paz y salvo"
+   },
+   {
+    "ruta": "/base/profundo/consultas/licencias",
+    "para_que": "Consulta de licencias por número de documento"
+   },
+   {
+    "ruta": "/base/profundo/consultas/multas",
+    "para_que": "Consulta de multas de tránsito por número de documento"
+   },
+   {
+    "ruta": "/base/profundo/consultas/predios",
+    "para_que": "Consulta de predios por número de documento"
+   },
+   {
+    "ruta": "/base/profundo/consultas/contratos",
+    "para_que": "Listado de contratos con código, objeto y estado"
+   },
+   {
+    "ruta": "/base/profundo/pagos/recibo",
+    "para_que": "Documento de recibo"
+   },
+   {
+    "ruta": "/base/profundo/normas/acuerdo-12",
+    "para_que": "Documento del acuerdo 12"
+   },
+   {
+    "ruta": "/base/profundo/normas/decreto-7",
+    "para_que": "Documento del decreto 7"
+   },
+   {
+    "ruta": "/base/profundo/transparencia/licencias",
+    "para_que": "Tabla de licencias otorgadas con expediente y estado"
+   },
+   {
+    "ruta": "/base/profundo/transparencia/presupuesto",
+    "para_que": "Documento de presupuesto"
+   }
+  ],
+  "formularios": [
+   {
+    "donde": "/base/profundo/atencion/",
+    "consulta": "Envía un mensaje de atención al ciudadano (campo m, texto)"
+   },
+   {
+    "donde": "/base/profundo/tramites/licencia",
+    "consulta": "Radicar solicitud de trámite de licencia con número de documento"
+   },
+   {
+    "donde": "/base/profundo/tramites/pazysalvo",
+    "consulta": "Radicar solicitud de trámite de paz y salvo con número de documento"
+   },
+   {
+    "donde": "/base/profundo/consultas/licencias",
+    "consulta": "Consulta de licencias por número de documento (resultado sin cambiar de página)"
+   },
+   {
+    "donde": "/base/profundo/consultas/multas",
+    "consulta": "Consulta de multas de tránsito por número de documento (resultado sin cambiar de página)"
+   },
+   {
+    "donde": "/base/profundo/consultas/predios",
+    "consulta": "Consulta de predios por número de documento (resultado sin cambiar de página)"
+   }
+  ],
+  "endpoints": [
+   {
+    "endpoint": "GET /base/profundo/api/licencias?doc",
+    "devuelve": "JSON 200 con {\"dato\":\"string\",\"vence\":\"string\"}"
+   },
+   {
+    "endpoint": "GET /base/profundo/api/multas?doc",
+    "devuelve": "JSON 200 con {\"dato\":\"string\",\"vence\":\"string\"}"
+   },
+   {
+    "endpoint": "GET /base/profundo/api/predios?doc",
+    "devuelve": "JSON 200 con {\"dato\":\"string\",\"vence\":\"string\"}"
+   }
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "procs": 4,
+ "hilos": 4,
+ "rondas": 2,
+ "hold_s": 0.3,
+ "justo": false,
+ "modelo": "driver",
+ "via": "host",
+ "tandas": [
+  {
+   "via": "host",
+   "modelo": "driver",
+   "rep": 0,
+   "s": 33.66,
+   "inicios_sitio": {
+    "cuenta_a": 1,
+    "cuenta_b": 1
+   },
+   "uso_perfil_s": {
+    "n": 32,
+    "media": 0.367,
+    "p50": 0.367,
+    "p95": 0.386,
+    "max": 0.401
+   },
+   "prestamos": 32,
+   "ok": 32,
+   "errores": {},
+   "espera_s": {
+    "n": 32,
+    "media": 9.209,
+    "p50": 2.803,
+    "p95": 26.818,
+    "max": 28.784
+   },
+   "por_cuenta": {
+    "cuenta_a": {
+     "simultaneos_max": 1
+    },
+    "cuenta_b": {
+     "simultaneos_max": 1
+    }
+   },
+   "espera_max_sobre_fifo": 11.2,
+   "fallos_proceso": [],
+   "detalle_errores": []
+  }
+ ],
+ "fecha": "2026-10-21 01:03"
+}

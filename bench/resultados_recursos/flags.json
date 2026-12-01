@@ -1,0 +1,473 @@
+[
+ {
+  "chrome_uss": 170.4,
+  "chrome_priv": 265.2,
+  "node_uss": 92.9,
+  "commit_mb": 2252.6,
+  "n_proc": 10,
+  "hilos": 241,
+  "handles": 3391,
+  "lanz_s": 1.01,
+  "commit_residual_mb": 425.3,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   169.5,
+   171.3
+  ],
+  "nombre": "base (Talos NEW)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 160.9,
+  "chrome_priv": 239.7,
+  "node_uss": 93.2,
+  "commit_mb": -244.7,
+  "n_proc": 8,
+  "hilos": 225,
+  "handles": 3086,
+  "lanz_s": 1.02,
+  "commit_residual_mb": -24.5,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 3
+  },
+  "uss_min_max": [
+   159.8,
+   161.5
+  ],
+  "nombre": "--renderer-process-limit=1",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 167.7,
+  "chrome_priv": 242.3,
+  "node_uss": 93.1,
+  "commit_mb": 1047.7,
+  "n_proc": 8,
+  "hilos": 230,
+  "handles": 3096,
+  "lanz_s": 0.97,
+  "commit_residual_mb": 567.9,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 3
+  },
+  "uss_min_max": [
+   164.9,
+   168.6
+  ],
+  "nombre": "--disable-site-isolation-trials + site-per-process off",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 170.6,
+  "chrome_priv": 267.8,
+  "node_uss": 93.3,
+  "commit_mb": 113.9,
+  "n_proc": 10,
+  "hilos": 244,
+  "handles": 3384,
+  "lanz_s": 1.06,
+  "commit_residual_mb": -773.0,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   170.2,
+   171.1
+  ],
+  "nombre": "--process-per-site",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 171.1,
+  "chrome_priv": 263.3,
+  "node_uss": 93.2,
+  "commit_mb": 427.4,
+  "n_proc": 10,
+  "hilos": 245,
+  "handles": 3411,
+  "lanz_s": 0.94,
+  "commit_residual_mb": -1047.0,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   168.7,
+   174.7
+  ],
+  "nombre": "--js-flags=--max-old-space-size=64",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 170.7,
+  "chrome_priv": 261.8,
+  "node_uss": 93.0,
+  "commit_mb": -195.1,
+  "n_proc": 10,
+  "hilos": 247,
+  "handles": 3400,
+  "lanz_s": 0.95,
+  "commit_residual_mb": -431.6,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   169.8,
+   171.3
+  ],
+  "nombre": "--disk-cache-size=1",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 170.9,
+  "chrome_priv": 264.4,
+  "node_uss": 92.9,
+  "commit_mb": -228.0,
+  "n_proc": 10,
+  "hilos": 243,
+  "handles": 3386,
+  "lanz_s": 0.98,
+  "commit_residual_mb": -581.7,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   170.0,
+   171.1
+  ],
+  "nombre": "--disable-gpu",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 167.5,
+  "chrome_priv": 259.6,
+  "node_uss": 93.1,
+  "commit_mb": -1485.6,
+  "n_proc": 10,
+  "hilos": 226,
+  "handles": 3318,
+  "lanz_s": 0.97,
+  "commit_residual_mb": -397.8,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   166.6,
+   167.7
+  ],
+  "nombre": "--disable-gpu --disable-software-rasterizer",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 167.4,
+  "chrome_priv": 250.0,
+  "node_uss": 93.3,
+  "commit_mb": 1684.4,
+  "n_proc": 9,
+  "hilos": 235,
+  "handles": 3185,
+  "lanz_s": 1.03,
+  "commit_residual_mb": -8.7,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   166.6,
+   170.2
+  ],
+  "nombre": "--in-process-gpu",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 171.0,
+  "chrome_priv": 261.6,
+  "node_uss": 93.6,
+  "commit_mb": 973.3,
+  "n_proc": 10,
+  "hilos": 248,
+  "handles": 3408,
+  "lanz_s": 1.09,
+  "commit_residual_mb": -649.3,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   169.9,
+   171.3
+  ],
+  "nombre": "--disable-extensions (ya lo pone Playwright)",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 169.9,
+  "chrome_priv": 263.5,
+  "node_uss": 93.4,
+  "commit_mb": 788.7,
+  "n_proc": 10,
+  "hilos": 245,
+  "handles": 3402,
+  "lanz_s": 0.98,
+  "commit_residual_mb": 1070.4,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   169.6,
+   173.8
+  ],
+  "nombre": "--disable-background-networking --disable-component-update --disable-sync",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 170.4,
+  "chrome_priv": 260.8,
+  "node_uss": 93.3,
+  "commit_mb": 1253.6,
+  "n_proc": 9,
+  "hilos": 240,
+  "handles": 3299,
+  "lanz_s": 0.97,
+  "commit_residual_mb": -257.9,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   170.3,
+   172.3
+  ],
+  "nombre": "--disable-features=Translate,MediaRouter,OptimizationHints,AutofillServerCommunication,CertificateTransparencyComponentUpdater,InterestFeedContentSuggestions",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 171.1,
+  "chrome_priv": 257.5,
+  "node_uss": 93.1,
+  "commit_mb": 226.5,
+  "n_proc": 10,
+  "hilos": 252,
+  "handles": 3430,
+  "lanz_s": 1.0,
+  "commit_residual_mb": -16.0,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   170.1,
+   172.5
+  ],
+  "nombre": "--disable-breakpad --disable-crash-reporter",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 170.9,
+  "chrome_priv": 263.5,
+  "node_uss": 93.4,
+  "commit_mb": -689.3,
+  "n_proc": 9,
+  "hilos": 245,
+  "handles": 3352,
+  "lanz_s": 0.95,
+  "commit_residual_mb": 542.3,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   168.8,
+   171.2
+  ],
+  "nombre": "--blink-settings=imagesEnabled=false",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 151.1,
+  "chrome_priv": 227.8,
+  "node_uss": 93.0,
+  "commit_mb": 969.3,
+  "n_proc": 9,
+  "hilos": 249,
+  "handles": 3259,
+  "lanz_s": 1.09,
+  "commit_residual_mb": -146.4,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 3
+  },
+  "uss_min_max": [
+   149.6,
+   151.4
+  ],
+  "nombre": "--enable-low-end-device-mode",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 169.9,
+  "chrome_priv": 258.6,
+  "node_uss": 93.2,
+  "commit_mb": 545.0,
+  "n_proc": 9,
+  "hilos": 237,
+  "handles": 3305,
+  "lanz_s": 1.0,
+  "commit_residual_mb": 663.1,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 4
+  },
+  "uss_min_max": [
+   169.7,
+   171.0
+  ],
+  "nombre": "--disable-lcd-text --disable-smooth-scrolling",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 166.9,
+  "chrome_priv": 248.3,
+  "node_uss": 93.2,
+  "commit_mb": 8.4,
+  "n_proc": 8,
+  "hilos": 230,
+  "handles": 3096,
+  "lanz_s": 1.0,
+  "commit_residual_mb": 39.7,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 3
+  },
+  "uss_min_max": [
+   165.3,
+   169.2
+  ],
+  "nombre": "--disable-features=SpareRendererForSitePerProcess,BackForwardCache,PreloadMediaEngagementData",
+  "reps": 5
+ },
+ {
+  "chrome_uss": 115.9,
+  "chrome_priv": 135.0,
+  "node_uss": 93.8,
+  "commit_mb": -1592.4,
+  "n_proc": 3,
+  "hilos": 110,
+  "handles": 1753,
+  "lanz_s": 1.0,
+  "commit_residual_mb": 672.8,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 2
+  },
+  "uss_min_max": [
+   115.9,
+   115.9
+  ],
+  "nombre": "--single-process (NO soportado)",
+  "reps": 1
+ },
+ {
+  "chrome_uss": 158.5,
+  "chrome_priv": 239.7,
+  "node_uss": 93.4,
+  "commit_mb": 1226.3,
+  "n_proc": 8,
+  "hilos": 208,
+  "handles": 2996,
+  "lanz_s": 0.97,
+  "commit_residual_mb": 400.9,
+  "huerfanos_max": 0,
+  "tipos": {
+   "browser": 1,
+   "crashpad-handler": 1,
+   "gpu-process": 1,
+   "utility": 2,
+   "renderer": 3
+  },
+  "uss_min_max": [
+   157.5,
+   159.8
+  ],
+  "nombre": "COMBO minimo seguro (gpu off+bg off+features off+js 256)",
+  "reps": 5
+ }
+]

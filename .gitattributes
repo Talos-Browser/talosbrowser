@@ -1,0 +1,18 @@
+# Fin de línea CANÓNICO: LF en el repo para todo texto (evita el churn CRLF<->LF con core.autocrlf en Windows).
+* text=auto eol=lf
+
+# Binarios: nunca normalizar (no corromper pesos/imágenes/archivos comprimidos).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.onnx binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# La lista pública de sufijos va sin modificar (MPL-2.0): nunca normalizar.
+talos/data/public_suffix_list.dat -text

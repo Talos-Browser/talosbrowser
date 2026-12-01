@@ -1,0 +1,63 @@
+{
+ "procs": 4,
+ "hilos": 2,
+ "dur_s": 20.0,
+ "inactividad_s": 1.5,
+ "every_s": 0.4,
+ "beat_while_busy": true,
+ "filas": [
+  {
+   "variante": "activo",
+   "matar_un_proceso": false,
+   "inicios_sitio": 1,
+   "prestamos": 72,
+   "errores": {},
+   "latido": {
+    "pausado": 5,
+    "cedido": 155,
+    "vivo": 47
+   },
+   "relevo_del_latido_s": null
+  },
+  {
+   "variante": "activo",
+   "matar_un_proceso": true,
+   "inicios_sitio": 1,
+   "prestamos": 66,
+   "errores": {},
+   "latido": {
+    "pausado": 2,
+    "vivo": 48,
+    "cedido": 104
+   },
+   "relevo_del_latido_s": null
+  },
+  {
+   "variante": "ocioso",
+   "matar_un_proceso": false,
+   "inicios_sitio": 1,
+   "prestamos": 22,
+   "errores": {},
+   "latido": {
+    "pausado": 3,
+    "cedido": 197,
+    "vivo": 65
+   },
+   "relevo_del_latido_s": null
+  },
+  {
+   "variante": "ocioso",
+   "matar_un_proceso": true,
+   "inicios_sitio": 1,
+   "prestamos": 16,
+   "errores": {},
+   "latido": {
+    "pausado": 4,
+    "vivo": 55,
+    "cedido": 113
+   },
+   "relevo_del_latido_s": null
+  }
+ ],
+ "fecha": "2026-10-21 01:12"
+}

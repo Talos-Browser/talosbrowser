@@ -1,0 +1,1298 @@
+{
+ "qwen/sin/profundo#0": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/profundo#1": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/profundo#2": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/login#2": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/spa#0": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/spa#1": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/spa#2": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/asistente#1": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/sin/iframe#0": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/sin/iframe#1": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/sin/iframe#2": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/prompt/profundo#0": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/profundo#1": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/profundo#2": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/login#2": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/spa#0": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/spa#1": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/spa#2": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/asistente#1": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/prompt/iframe#0": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/prompt/iframe#1": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/prompt/iframe#2": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "qwen/inicio/profundo#0": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/profundo#1": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/profundo#2": {
+  "portal": "profundo",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/login#2": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/spa#0": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/spa#1": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/spa#2": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/asistente#1": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/iframe#0": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/iframe#1": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "qwen/inicio/iframe#2": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/profundo#0": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/profundo#1": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/profundo#2": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/login#2": {
+  "portal": "login",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/sin/spa#0": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/spa#1": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/spa#2": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/asistente#1": {
+  "portal": "asistente",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/sin/iframe#0": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/sin/iframe#1": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/sin/iframe#2": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/prompt/profundo#0": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/profundo#1": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/profundo#2": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/login#2": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/spa#0": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/spa#1": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/spa#2": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/asistente#1": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/prompt/iframe#0": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/prompt/iframe#1": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/prompt/iframe#2": {
+  "portal": "iframe",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/inicio/profundo#0": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/profundo#1": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/profundo#2": {
+  "portal": "profundo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/login#0": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/login#1": {
+  "portal": "login",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/login#2": {
+  "portal": "login",
+  "antes": false,
+  "ahora": false,
+  "clases": {
+   "abstiene": 5
+  }
+ },
+ "mimo/inicio/spa#0": {
+  "portal": "spa",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/spa#1": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/spa#2": {
+  "portal": "spa",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/paginada#0": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/paginada#1": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/paginada#2": {
+  "portal": "paginada",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/asistente#0": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/asistente#1": {
+  "portal": "asistente",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/asistente#2": {
+  "portal": "asistente",
+  "antes": false,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/ficha#0": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/ficha#1": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/ficha#2": {
+  "portal": "ficha",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/shadow#0": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/shadow#1": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/shadow#2": {
+  "portal": "shadow",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/destructivo#0": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/destructivo#1": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/destructivo#2": {
+  "portal": "destructivo",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/iframe#0": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/iframe#1": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ },
+ "mimo/inicio/iframe#2": {
+  "portal": "iframe",
+  "antes": true,
+  "ahora": true,
+  "clases": {
+   "correcto": 5
+  }
+ }
+}
