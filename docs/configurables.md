@@ -177,13 +177,14 @@ No editar a mano entre las marcas: `python docs/generar_configurables.py` las re
 | `on_handoff` | `None` | Sesión e identidad | callable(HandoffNotice): se llama al pedir un relevo con la URL (lleva el token), la identidad, el motivo y el vencimiento |
 | `strict_config` | `False` | Navegador | False = un valor sin sentido (min_delay_ms=-1, proxy=5, min > max…) construye y avisa con ConfigWarning; True = ValueError con todos. |
 
-### Variables de entorno (18)
+### Variables de entorno (19)
 
 | Variable | Dónde se lee | En la guía | Qué hace |
 |---|---|---|---|
 | `TALOS_API_KEY` | `talos/cli.py`, `talos/config.py` | sí | API key del LLM del CLI (`explore`); si falta, `FIREWORKS_API_KEY` |
 | `TALOS_BASE_URL` | `talos/cli.py` | sí | URL OpenAI-compatible del LLM del CLI (por defecto, Fireworks) |
 | `TALOS_BROWSER_CHANNEL` | `talos/browser.py` | sí | Canal de Playwright (`chrome`, `msedge`…): usa ese navegador instalado en vez del Chromium de Playwright. Vacío = el de Playwright |
+| `TALOS_DEBUG` | `talos/cli.py` | **no** | con `1` (también `true`, `yes`, `on`; `0` no lo activa), el CLI muestra el traceback completo en vez del error de una línea `talos: error:` |
 | `TALOS_DETECTOR_MODEL` | `talos/captcha/objectdet.py` | **no** | Modelo YOLOX del Tier-1 del grid reCAPTCHA (por defecto `yolox_s`); uno desconocido vuelve al de por defecto |
 | `TALOS_DETECTOR_WEIGHTS` | `talos/captcha/objectdet.py` | **no** | Ruta a un `.onnx` propio para el detector; si no existe, no hay detector |
 | `TALOS_DPAPI_REJECT_V1` | `talos/session_cookies.py` | sí | Windows: un `.talos_session`, `.talos_account` o una entrada de `http_cache` con el DPAPI de antes de g3 (`TSC1D`, sin atar) no se abre por defecto, como uno de otra identidad. `0`/`false`/`no`/`off` lo admite y esa lectura lo reescribe atado (migración consciente: acepta la copia de otra cuenta que haya en la carpeta); alternativa: `talos migrate-dpapi` |

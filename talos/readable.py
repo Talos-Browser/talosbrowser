@@ -68,7 +68,10 @@ class MarkdownDoc:
 
 def _trafilatura():
     try:
-        import trafilatura
+        import warnings
+        with warnings.catch_warnings():        # trafilatura importa urllib3.contrib.socks: avisa de PySocks que no usamos
+            warnings.filterwarnings("ignore", message="SOCKS support in urllib3", category=Warning)
+            import trafilatura
         return trafilatura
     except Exception:  # noqa: BLE001
         return None

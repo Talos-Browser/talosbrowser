@@ -66,6 +66,64 @@ def _tiene_esquema(url) -> bool:
     return u[m.end():m.end() + 2] == "//" or m.group(1).lower() in ("data", "file", "about", "blob")
 
 
+def _url_invalida(url) -> Optional[str]:
+    """Mensaje claro si ``url`` no es navegable por ``read`` (esquema que Chromium no abre aquí, o ``http://`` sin
+    host); ``None`` si sirve. Sin esto el navegador tarda y responde con un error interno de Playwright."""
+    from urllib.parse import urlsplit
+    u = str(url or "").strip()
+    try:
+        partes = urlsplit(u)
+    except ValueError:
+        return f"URL inválida: {u[:80]!r}"
+    esquema = partes.scheme.lower()
+    if esquema in ("http", "https"):
+        try:
+            host = partes.hostname
+        except ValueError:
+            host = None
+        return None if host else f"URL sin servidor (host): {u[:80]!r}; escribe p. ej. 'https://ejemplo.com/'"
+    if esquema in ("data", "file", "about", "blob"):
+        return None
+    return f"esquema no soportado: {esquema}:// (read lee páginas http:// o https://)"
+
+
+_ERRORES_RED = {
+    "ERR_NAME_NOT_RESOLVED": "no se encontró el servidor (DNS)",
+    "ERR_CONNECTION_REFUSED": "el servidor rechazó la conexión",
+    "ERR_CONNECTION_RESET": "el servidor cortó la conexión",
+    "ERR_CONNECTION_TIMED_OUT": "la conexión con el servidor venció",
+    "ERR_TIMED_OUT": "la conexión con el servidor venció",
+    "ERR_TOO_MANY_REDIRECTS": "demasiadas redirecciones (¿un ciclo?)",
+    "ERR_UNSAFE_PORT": "Chromium no permite ese puerto",
+    "ERR_INTERNET_DISCONNECTED": "sin conexión a internet",
+    "ERR_ADDRESS_UNREACHABLE": "dirección inalcanzable",
+    "ERR_FILE_NOT_FOUND": "archivo no encontrado",
+    "ERR_ABORTED": "la navegación se abortó (¿esquema no soportado o descarga?)",
+}
+
+
+def _error_navegacion(exc: BaseException) -> str:
+    """Error de ``page.goto`` en una línea y en español: sin el «Call log» interno de Playwright y con la causa
+    explicada; conserva el código de Chromium (``net::ERR_*``) para quien lo busque."""
+    texto = str(exc).split("\nCall log:")[0].strip()
+    if "Executable doesn't exist" in texto:           # el cuadro de Playwright ocupa 10 líneas: se resume
+        return "Chromium no está instalado para Playwright: ejecuta `playwright install chromium` (una vez)"
+    if "Connection closed while reading from the driver" in texto or "libatomic" in texto:
+        return ("el driver de Playwright no arrancó; en Linux (python:slim) falta `libatomic1` "
+                "(`apt-get install -y libatomic1`, ver README «Install»)")
+    m = re.search(r"net::(ERR_[A-Z_]+)", texto)
+    if m and m.group(1) in _ERRORES_RED:
+        return f"{_ERRORES_RED[m.group(1)]}: {texto}"
+    if m and m.group(1).startswith("ERR_CERT"):
+        return f"certificado TLS no válido: {texto}"
+    mt = re.search(r"Timeout (\d+)ms exceeded", texto)
+    if mt:
+        return f"la página no respondió a tiempo ({int(mt.group(1)) / 1000:g} s); sube `timeout=` si es lenta: {texto}"
+    if "Cannot navigate to invalid URL" in texto:
+        return f"URL inválida: {texto}"
+    return texto
+
+
 def _sin_motores() -> bool:
     """True si no hay ningún conversor de HTML a markdown instalado (ni trafilatura, ni markdownify, ni selectolax)."""
     from .readable import _markdownify, _selectolax, _trafilatura
@@ -73,11 +131,43 @@ def _sin_motores() -> bool:
 
 
 _HINT_SIN_MOTORES = ("no hay conversor de HTML a markdown instalado: pip install \"talosbrowser[read,fast]\"")
+_ERROR_SIN_MOTORES = ("no se puede leer la página: falta el conversor de HTML a markdown (extras `read` y `fast`). "
+                      "Instálalos con: pip install \"talosbrowser[read,fast]\" (con MCP: \"talosbrowser[mcp,read,fast]\")")
 
 
 def _is_empty(text: Optional[str]) -> bool:
     """True si el texto casi no tiene contenido (menos de ``_EMPTY_ALNUM_MIN`` caracteres alfanuméricos)."""
     return sum(1 for ch in (text or "") if ch.isalnum()) < _EMPTY_ALNUM_MIN
+
+
+_RE_PRE = re.compile(r"<pre\b[^>]*>(.*?)</pre>", re.I | re.S)
+
+
+def _json_vacio(html: str, markdown: Optional[str]) -> bool:
+    """Un documento JSON (Chromium lo envuelve en ``<pre>``) está vacío si no se puede leer o su valor es
+    ``null``, ``""``, ``[]`` o ``{}``. Cualquier otro valor (``0``, ``false``, ``{"a": 1}``) es un dato."""
+    import html as _html
+    import json
+    m = _RE_PRE.search(html or "")
+    crudo = _html.unescape(m.group(1)) if m else (markdown or "")
+    if not crudo.strip():
+        return True
+    try:
+        valor = json.loads(crudo)
+    except ValueError:
+        return _is_empty(markdown)                       # no es JSON válido: se juzga como texto
+    return valor is None or (isinstance(valor, (str, list, dict)) and len(valor) == 0)
+
+
+def _vacio_por_tipo(ctype: Optional[str], html: str, markdown: Optional[str]) -> bool:
+    """``empty`` según el tipo de contenido: JSON por su valor, texto plano por tener algo alfanumérico, y HTML
+    (o sin tipo) por la heurística de ``_is_empty``."""
+    c = (ctype or "").lower()
+    if "json" in c:
+        return _json_vacio(html, markdown)
+    if c.startswith("text/plain"):
+        return not any(ch.isalnum() for ch in (markdown or ""))
+    return _is_empty(markdown)
 
 
 def _js_render_hints(html: str) -> list:
@@ -140,10 +230,12 @@ def _assemble(url, final_url, html, doc, fmts, include_links, evidence_obj, path
         metadata=metadata,
         evidence=evidence_obj,
         meta={"path": path},
-        empty=_is_empty(doc.markdown if doc else None),
+        empty=_vacio_por_tipo(ctype, html, doc.markdown if doc else None),
     )
     if res.empty and "markdown" in fmts and _sin_motores():     # vacío por falta de extras, no por la página
         res.meta["hint"] = _HINT_SIN_MOTORES
+        res.ok = False                                   # no es una página vacía: es una instalación incompleta
+        res.error = _ERROR_SIN_MOTORES
         logging.getLogger("talos.reader").warning("lectura vacía: %s", _HINT_SIN_MOTORES)
     return res
 
@@ -231,7 +323,7 @@ def _read_http(talos, url, proxy, fmts, *, main_content, include_links, include_
 
 
 def _read_browser(talos, url, fmts, *, main_content, include_links, include_images, include_tags,
-                  exclude_tags, wait_for, scroll, evidence, identity, max_chars) -> ReadResult:
+                  exclude_tags, wait_for, scroll, evidence, identity, max_chars, timeout=None) -> ReadResult:
     from .browser import TalosBrowser
     cfg = talos.config
     need_capture = evidence or ("screenshot" in fmts)
@@ -247,7 +339,7 @@ def _read_browser(talos, url, fmts, *, main_content, include_links, include_imag
             guard = getattr(ctx, "talos_netguard", None)
             guard = guard if isinstance(guard, NetGuard) else None   # solo la de TalosBrowser (no un doble de prueba)
             try:
-                resp = page.goto(url)
+                resp = page.goto(url, timeout=max(1, round(timeout * 1000))) if timeout else page.goto(url)
             except Exception:
                 bloqueo = guard.last_error() if guard is not None else None
                 if bloqueo is not None:                   # la guarda abortó el documento o un salto: error claro
@@ -306,7 +398,7 @@ def _read_browser(talos, url, fmts, *, main_content, include_links, include_imag
             st = getattr(resp, "status", None)
             st = st if isinstance(st, int) and not isinstance(st, bool) else None
             out = _assemble(url, final_url, html, doc, fmts, include_links, ev, "browser",
-                            status=st, screenshot=(ev.screenshot_path if ev else None))
+                            status=st, ctype=(ctype or None), screenshot=(ev.screenshot_path if ev else None))
             if (st is not None and st >= 400             # RN-02: una página de error (404, 403 de un WAF, 5xx) no es la lectura
                     and getattr(cfg, "fail_on_http_error", True) is not False):
                 out.ok = False                            # (la vía HTTP ya la rechazaba); el contenido queda para inspeccionarlo
@@ -344,6 +436,12 @@ def read(talos, url: str, *, formats=("markdown",), main_content: bool = True, i
         return ReadResult(url=url, final_url=url, ok=False,
                           error=f"URL sin esquema: {url!r}; escríbela completa, p. ej. 'https://{str(url).strip()}'"
                                 if str(url or "").strip() else "URL vacía: pasa la dirección completa (https://...)")
+    if timeout is not None and not timeout >= 0:         # negativo o NaN: Playwright lo trataría como sin plazo
+        return ReadResult(url=url, final_url=url, ok=False,
+                          error=f"timeout inválido: {timeout!r}; usa segundos positivos (o None para el plazo por defecto)")
+    malo = _url_invalida(url)
+    if malo:                                             # ftp://, http:// sin host…: sin lanzar un navegador para nada
+        return ReadResult(url=url, final_url=url, ok=False, error=malo)
     r = _read_impl(talos, url, formats=formats, main_content=main_content, include_links=include_links,
                    include_images=include_images, include_tags=include_tags, exclude_tags=exclude_tags,
                    wait_for=wait_for, scroll=scroll, prefer_http=prefer_http, evidence=evidence,
@@ -392,8 +490,9 @@ def _read_impl(talos, url, *, formats, main_content, include_links, include_imag
         return _sellar(talos, _read_browser(talos, url, fmts, main_content=main_content, include_links=include_links,
                              include_images=include_images, include_tags=include_tags,
                              exclude_tags=exclude_tags, wait_for=wait_for, scroll=scroll,
-                             evidence=evidence, identity=identity, max_chars=max_chars),
+                             evidence=evidence, identity=identity, max_chars=max_chars,
+                             timeout=timeout),
                        evidence)
     except Exception as exc:  # noqa: BLE001
         from .secretos import sin_query                  # el mensaje de Playwright repite la URL con su query
-        return ReadResult(url=url, final_url=url, ok=False, error=sin_query(str(exc))[:200])
+        return ReadResult(url=url, final_url=url, ok=False, error=sin_query(_error_navegacion(exc))[:200])

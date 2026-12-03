@@ -26,6 +26,7 @@ INICIO, FIN = "<!-- generado:inicio -->", "<!-- generado:fin -->"
 
 # Qué hace cada variable de entorno de la librería. Una variable nueva sin entrada sale como «(sin describir)».
 ENTORNO = {
+    "TALOS_DEBUG": "con `1` (también `true`, `yes`, `on`; `0` no lo activa), el CLI muestra el traceback completo en vez del error de una línea `talos: error:`",
     "TALOS_API_KEY": "API key del LLM del CLI (`explore`); si falta, `FIREWORKS_API_KEY`",
     "TALOS_BASE_URL": "URL OpenAI-compatible del LLM del CLI (por defecto, Fireworks)",
     "TALOS_BROWSER_CHANNEL": "Canal de Playwright (`chrome`, `msedge`…): usa ese navegador instalado en vez del "

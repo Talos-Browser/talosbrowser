@@ -284,3 +284,21 @@ def test_run_recipe_no_deja_al_cliente_elegir_archivos_locales(tmp_path):
             s.run_recipe(receta, "q", params)
     assert not falso.vistos                                     # no llegó a correr
     assert s.run_recipe("fija", "q")["ok"] is True               # rutas del operador (y dir relativo): corre
+
+
+def test_read_sin_extras_devuelve_ok_false_con_el_pip_install(tmp_path, monkeypatch):
+    """Sin conversores HTML→markdown la herramienta `read` dice qué instalar en vez de `empty=true` mudo."""
+    from talos import reader
+    from talos.readable import MarkdownDoc
+    monkeypatch.setattr(reader, "_sin_motores", lambda: True)
+
+    class _Vacio(_TalosFalso):
+        def read(self, url, **kw):
+            return reader._assemble(url, url, "<html></html>", MarkdownDoc(markdown=""), {"markdown"}, False,
+                                    None, "http")
+
+    s = ServicioTalos(tmp_path)
+    _con_falso(s, _Vacio())
+    out = s.read("https://example.com/")
+    assert out["ok"] is False and out["empty"] is True
+    assert 'pip install "talosbrowser[' in out["error"] and "read" in out["error"]

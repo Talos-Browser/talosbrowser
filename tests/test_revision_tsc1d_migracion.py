@@ -236,18 +236,21 @@ def test_brotli_viejo_junta_la_salida_de_cada_byte(viejo):
 def test_brotli_viejo_el_cuerpo_no_pesa_mas_que_lo_leido(srv, viejo, monkeypatch):
     """Medido antes del arreglo: pico de 493 MiB por un br de 4 MiB al azar con tope de 8 MiB."""
     base, rutas, _ = srv
-    claro = os.urandom(2 * MB)
+    claro = os.urandom(MB)                  # 1 MiB = 10⁶ pasos de un byte bajo tracemalloc (~6 s sin carga)
     rutas["/azar"] = (_br().compress(claro, quality=1), "br")
     monkeypatch.setenv("TALOS_HTTP_CLIENT", "httpx")
     get = _http.make_fetcher(max_body_bytes=8 * MB)[1]
     tracemalloc.start()
     try:
-        r = get(base + "/azar", timeout=60)
+        # El ``timeout`` de ``make_fetcher`` es un tope TOTAL por salto, con el tiempo de decodificar incluido
+        # (diseño: ``_request_con_tope``). Con 60 s, una suite en paralelo (CPU repartida) lo agotaba y daba
+        # ``httpx.ReadTimeout``: aquí se mide MEMORIA, no el plazo, así que el tope va holgado.
+        r = get(base + "/azar", timeout=900)
         pico = tracemalloc.get_traced_memory()[1]
     finally:
         tracemalloc.stop()
     assert r.content == claro
-    assert pico <= 16 * MB, f"pico {pico / MB:.0f} MiB por un cuerpo de 2"
+    assert pico <= 8 * MB, f"pico {pico / MB:.0f} MiB por un cuerpo de 1"
 
 
 @pytest.mark.parametrize("codif", ["br, br", "gzip, br", "br, gzip"])

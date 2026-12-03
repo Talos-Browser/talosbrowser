@@ -226,9 +226,18 @@ def validar_config(cfg: "Config") -> None:
         warnings.warn(f"Config.{p}", ConfigWarning, stacklevel=5)   # validar_config → __post_init__ → __init__ → _init_con_sugerencia
 
 
+def headless_por_defecto() -> "Headless":
+    """``INVISIBLE`` (ventana fuera de pantalla) donde hay pantalla; en Linux sin ``DISPLAY`` ni ``WAYLAND_DISPLAY`` (servidor,
+    contenedor) esa ventana no puede abrirse, así que cae a ``NEW`` (sin ventana). Un ``headless=`` explícito manda siempre."""
+    import sys
+    if sys.platform.startswith("linux") and not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+        return Headless.NEW
+    return Headless.INVISIBLE
+
+
 @dataclass
 class Config:
-    headless: Headless = Headless.INVISIBLE
+    headless: Headless = field(default_factory=lambda: headless_por_defecto())
     storage_dir: Path = Path("./.talos/profiles")    # sesiones persistentes por identidad
     evidence_dir: Path = Path("./.talos/evidence")   # screenshots + hash (prueba legal)
     locale: str = "en-US"             # neutral por defecto (librería general); fíjalo a la geo de tu proxy

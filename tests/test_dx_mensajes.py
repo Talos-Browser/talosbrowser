@@ -69,3 +69,22 @@ def test_cuenta_sin_nombre_y_login_when_vacio_dicen_que_pasar():
         SessionHost("", storage_dir=".", check_url="https://x/", login_when="url:/login")
     with pytest.raises(ValueError, match="url:/login"):
         login_matcher([])
+
+
+def test_lectura_vacia_sin_conversores_falla_con_pip_install(monkeypatch):
+    monkeypatch.setattr(reader, "_sin_motores", lambda: True)
+    r = reader._assemble("https://x/", "https://x/", "<html></html>", MarkdownDoc(markdown=""), {"markdown"},
+                         False, None, "http")
+    assert r.empty and not r.ok
+    assert 'pip install "talosbrowser[read,fast]"' in r.error
+
+
+def test_sin_modulos_reales_sin_conversores(monkeypatch):
+    """Simula que trafilatura, markdownify y selectolax no se pueden importar."""
+    import sys
+    for m in ("trafilatura", "markdownify", "selectolax", "selectolax.lexbor", "selectolax.parser"):
+        monkeypatch.setitem(sys.modules, m, None)
+    assert reader._sin_motores()
+    r = reader._assemble("https://x/", "https://x/", "<p>hola mundo uno dos</p>",
+                         MarkdownDoc(markdown=""), {"markdown"}, False, None, "http")
+    assert not r.ok and "talosbrowser[read,fast]" in r.error

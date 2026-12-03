@@ -58,7 +58,7 @@ Para usar TalosBrowser **como dependencia en otro proyecto**, cualquiera de esta
 
 ```bash
 # 1) Desde el wheel construido (en dist/ tras `python -m build`)
-pip install talosbrowser-0.2.0-py3-none-any.whl
+pip install talosbrowser-0.2.1-py3-none-any.whl
 
 # 2) Desde la carpeta del repo
 pip install /ruta/a/TalosBrowser
@@ -74,7 +74,7 @@ Extras opcionales: `[vision]` (modelo de visión/extracción), `[ocr]`, `[servic
 `curl_cffi`/`httpx`, `selectolax` y `lxml` para el fast-path), `[read]`, `[dev]`, o `[all]`. Fuera de `[all]`:
 `[mcp]` (servidor MCP, ver «Servidor MCP»), `[tsa]` (sello de tiempo RFC 3161, `rfc3161-client>=1.0.6`),
 `[warc]` (WARC del intercambio HTTP, `warcio`) y `[otel]` (spans OpenTelemetry, solo `opentelemetry-api`).
-Ejemplo: `pip install "talosbrowser-0.2.0-py3-none-any.whl[vision,fast]"`.
+Ejemplo: `pip install "talosbrowser-0.2.1-py3-none-any.whl[vision,fast]"`.
 Referencia de API (clases y métodos, generada del código): `pip install "talosbrowser[docs]"` y `python docs/generar_api.py` la escribe en `docs/api/` (ignorada por git; ~8 s, ~5 MB).
 
 En Windows, si `pip install` falla con `OSError: [Errno 2] No such file or directory` sobre un archivo de
@@ -88,7 +88,7 @@ Después, descarga el navegador una sola vez:
 playwright install chromium
 ```
 
-> Para regenerar los artefactos distribuibles: `python -m build` → crea `dist/talosbrowser-0.2.0-py3-none-any.whl`
+> Para regenerar los artefactos distribuibles: `python -m build` → crea `dist/talosbrowser-0.2.1-py3-none-any.whl`
 > y el `.tar.gz`. Medido en un venv 3.12 limpio: el wheel se instala, `talos --help` y `talos sources` corren, y cada
 > extra instala e importa. El wheel trae los `.py`, `py.typed`, la lista pública de sufijos
 > (`talos/data/public_suffix_list.dat`, MPL-2.0), `LICENSE`, `NOTICE` y los metadatos; no trae `tests/` ni `bench/`. Los

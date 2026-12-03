@@ -99,4 +99,4 @@ __all__ = [
     # Corpus de recetas auto-mejorable (opt-in Config.corpus_dir).
     "RecipeCorpus", "recipe_signature",
 ]
-__version__ = "0.2.0"
+__version__ = "0.2.1"

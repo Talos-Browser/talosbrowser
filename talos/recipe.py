@@ -34,6 +34,10 @@ from .errors import TalosError
 _REPLACE_WAIT_S = 2.0
 
 
+class RecipeWarning(UserWarning):
+    """La receta trae una clave que Talos no conoce (casi siempre una errata: ``stepz`` por ``steps``); se ignora."""
+
+
 class RecipeError(TalosError, ValueError):
     """La receta (JSON o dict) está mal formada: falta una clave, un valor tiene otro tipo o no pasa la validación.
     Es ``ValueError`` (como siempre fueron los errores de validación de la receta) y ``TalosError``; antes salía un
@@ -396,6 +400,22 @@ class Transport:
 
 SESSION_CHECKS = ("page", "http", "redirect")   # Recipe.session_check (ver runner._ensure_session)
 
+def _avisar_claves_desconocidas(d: dict) -> None:
+    """``RecipeWarning`` por cada clave de primer nivel que no es de la receta (con la más parecida): una errata como
+    ``stepz`` daba antes una receta vacía que «corría» con ``ok: true``. No rechaza: una receta de una versión más
+    nueva sigue abriendo. Las claves que empiezan con ``_`` o ``$`` (comentarios, ``$schema``) no avisan."""
+    import dataclasses
+    import difflib
+    import warnings
+    conocidas = {f.name for f in dataclasses.fields(Recipe)} | {"version"}
+    for clave in d:
+        if clave in conocidas or not isinstance(clave, str) or clave[:1] in ("_", "$"):
+            continue
+        cerca = difflib.get_close_matches(clave, sorted(conocidas), n=1, cutoff=0.6)
+        sugerencia = f"; ¿quisiste decir «{cerca[0]}»?" if cerca else ""
+        warnings.warn(f"receta: la clave «{clave}» no existe y se ignora{sugerencia}", RecipeWarning, stacklevel=4)
+
+
 @dataclass
 class Recipe:
     """Una receta de scraping completa. Serializable a JSON (fuente de verdad)."""
@@ -509,6 +529,9 @@ class Recipe:
     @classmethod
     def from_dict(cls, d: dict) -> "Recipe":
         """Receta desde un dict. Todo lo mal formado sale como :class:`RecipeError` (``TalosError`` y ``ValueError``)."""
+        if not isinstance(d, dict):
+            raise RecipeError(f"receta inválida: debe ser un objeto JSON {{...}} con al menos «name», no {type(d).__name__}")
+        _avisar_claves_desconocidas(d)
         try:
             return cls._from_dict(d)
         except RecipeError:

@@ -8,12 +8,14 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#install)
-[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-informational.svg)](CHANGELOG.md)
+[![Version 0.2.1](https://img.shields.io/badge/version-0.2.1-informational.svg)](CHANGELOG.md)
 [![Windows | Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)](#install)
 
 [What it does](#what-it-does) · [Install](#install) · [Quick start](#quick-start) · [Recipes](#recipes-in-30-seconds) · [Responsible use](#responsible-use) · [Documentation](#documentation) · [Español](README.es.md)
 
 </div>
+
+<!-- mcp-name: io.github.Talos-Browser/talos-mcp -->
 
 Python library (3.10+, Windows and Linux) for **repeatable, verifiable web automation**: sign in with your own account,
 fill a form, read the result and keep proof of what was seen. It drives standard Chromium through Playwright (or
@@ -65,10 +67,24 @@ pip install "talosbrowser[fast,read]"
 playwright install chromium        # once; needed only for browser routes (recipes, JS-built pages)
 ```
 
+On Linux (a server, a container, `python:slim`) run, as root or with `sudo`:
+
+```bash
+apt-get update && apt-get install -y libatomic1     # Playwright's own driver (Node) needs it; slim images lack it
+playwright install --with-deps chromium             # Chromium plus the system libraries it needs
+```
+
+Without `libatomic1`, even `playwright install` dies with `libatomic.so.1: cannot open shared object file` (measured in
+`python:3.12-slim`: `--with-deps` alone does not fix it, because the driver cannot start to install anything). On Linux with no `DISPLAY` or `WAYLAND_DISPLAY`, `Config()` runs Chromium with
+no window (`Headless.NEW`) on its own; where there is a display it keeps the off-screen window.
+
+The first `playwright install chromium` downloads about 743 MB (around 1 minute); after that it is cached.
+
 Extras: `[fast]` (HTTP client with Chrome-like TLS, fast path), `[read]` (page to Markdown), `[vision]` (any
-OpenAI-compatible model), `[anthropic]`, `[ocr]`, `[detector]`, `[service]`, `[pdf]`, `[batch]`; `[all]` installs all of those; separate: `[mcp]`, `[tsa]`, `[warc]`,
+OpenAI-compatible model), `[anthropic]`, `[ocr]`, `[detector]`, `[service]`, `[pdf]`, `[batch]`; `[all]` installs all of those (on Python 3.15 `[detector]` skips `onnxruntime`, which has no wheel there yet, so the
+captcha object detector stays off); separate: `[mcp]`, `[tsa]`, `[warc]`,
 `[otel]`, `[docs]` (API reference) and `[dev]` (tests). Without `[fast,read]`, `read()` has nothing to convert HTML with: it
-returns `empty=True` and `meta["hint"]` says what to install. On Windows, create the virtualenv in a short path
+returns `ok=False` with an error naming the exact `pip install "talosbrowser[read,fast]"` (and `meta["hint"]`). Plain `pip install talosbrowser` is not enough for `read()`; use the line above. On Windows, create the virtualenv in a short path
 (e.g. `C:\envs\talos`) if `pip` fails on a long Playwright path.
 
 **OCR for scanned PDFs.** Talos takes any OCR through the `ocr=` seam. To use [LegereOCR](https://github.com/legere-ocr-full/legereocr)
@@ -83,6 +99,23 @@ from talos import Talos
 r = Talos().read("https://quotes.toscrape.com/")    # HTTP first; Chromium only if the page needs it
 print(r.ok, r.meta["path"], r.markdown[:80])         # True http ...
 ```
+
+## Use it from an MCP client
+
+To give an agent (Claude Desktop, Claude Code, Cursor) the `read`, `run_recipe` and `list_recipes` tools, install `pip install "talosbrowser[mcp,fast,read]"` and paste this into the client's MCP config (Claude Desktop: `claude_desktop_config.json`; Cursor: `.cursor/mcp.json`; Claude Code: `.mcp.json` or `claude mcp add`):
+
+```json
+{
+  "mcpServers": {
+    "talos": {
+      "command": "talos",
+      "args": ["mcp", "--recipes-dir", "/absolute/path/to/recipes"]
+    }
+  }
+}
+```
+
+`--recipes-dir` is required in practice: use an absolute path, because the client starts the server from its own working directory, and `run_recipe` only runs recipes inside that folder (it can be empty; `read` works anyway). It is read-only by default; add `--allow-write` only for recipes that submit forms. If `talos` is not on the client's `PATH`, use the full path to `talos` (or `python -m talos.mcp`) as `command`. All flags: `talos mcp --help`.
 
 ## Recipes in 30 seconds
 

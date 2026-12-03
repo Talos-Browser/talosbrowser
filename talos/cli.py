@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import zipfile
 from pathlib import Path
 
 from .browser import TalosBrowser
 from .config import Config
 from .draft import draft_source
+from .errors import TalosError
 from .inspect import inspect_page
 from .profilelock import ProfileInUseError
 from .session import export_profile, import_profile
@@ -439,6 +442,8 @@ def _cmd_survey(args: argparse.Namespace) -> None:
 def _parser() -> argparse.ArgumentParser:
     """El parser del CLI, sin ejecutar nada (lo lee también ``docs/generar_configurables.py``)."""
     parser = argparse.ArgumentParser(prog="talos", description="TalosBrowser CLI")
+    from . import __version__
+    parser.add_argument("--version", action="version", version=f"talos {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_inspect = sub.add_parser("inspect", help="Inspecciona una URL")
@@ -596,10 +601,39 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _texto_error(exc: BaseException) -> str:
+    if isinstance(exc, FileNotFoundError):
+        return f"no existe el archivo o carpeta {exc.filename!r}" if exc.filename else str(exc)
+    if isinstance(exc, PermissionError):
+        return f"sin permiso para {exc.filename!r}" if exc.filename else str(exc)
+    return str(exc) or type(exc).__name__
+
+
+def _debug_activo() -> bool:
+    """``TALOS_DEBUG`` solo cuenta con 1/true/yes/on (``0``, vacío u otro valor no lo activan)."""
+    return os.environ.get("TALOS_DEBUG", "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def main(argv: list[str] | None = None) -> None:
     _force_utf8_stdio()
     args = _parser().parse_args(argv)
-    args.func(args)
+    try:
+        args.func(args)
+    except KeyboardInterrupt:
+        print("talos: interrumpido (Ctrl+C)", file=sys.stderr)
+        raise SystemExit(130) from None
+    except (TalosError, OSError, zipfile.BadZipFile) as exc:        # receta mal escrita, archivo que no existe, red…: una línea, no un traceback
+        if _debug_activo():
+            raise
+        print(f"talos: error: {_texto_error(exc)}\n(TALOS_DEBUG=1 muestra el traceback completo)", file=sys.stderr)
+        raise SystemExit(1) from None
+    except Exception as exc:                    # el error de Playwright (URL mala, sitio caído) sin su «Call log» interno
+        if _debug_activo() or type(exc).__module__.split(".")[0] not in ("playwright", "patchright"):
+            raise
+        from .reader import _error_navegacion
+        from .secretos import sin_query                  # el mensaje de Playwright repite la URL con su query (posible token)
+        print(f"talos: error: {sin_query(_error_navegacion(exc))}\n(TALOS_DEBUG=1 muestra el traceback completo)", file=sys.stderr)
+        raise SystemExit(1) from None
 
 
 if __name__ == "__main__":
