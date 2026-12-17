@@ -116,6 +116,8 @@ Para darle a un agente (Claude Desktop, Claude Code, Cursor) las herramientas `r
 
 `--recipes-dir` conviene siempre, con ruta absoluta: el cliente arranca el servidor desde su propio directorio de trabajo, y `run_recipe` solo ejecuta recetas dentro de esa carpeta (puede estar vacía; `read` funciona igual). Por defecto es de solo lectura; agrega `--allow-write` solo para recetas que envían formularios. Si `talos` no está en el `PATH` del cliente, pon la ruta completa de `talos` (o `python -m talos.mcp`) en `command`. Todas las opciones: `talos mcp --help`.
 
+Ficha en Glama: <https://glama.ai/mcp/servers/Talos-Browser/talosbrowser>.
+
 ## Recetas en 30 segundos
 
 ```python
