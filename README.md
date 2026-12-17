@@ -117,6 +117,8 @@ To give an agent (Claude Desktop, Claude Code, Cursor) the `read`, `run_recipe` 
 
 `--recipes-dir` is required in practice: use an absolute path, because the client starts the server from its own working directory, and `run_recipe` only runs recipes inside that folder (it can be empty; `read` works anyway). It is read-only by default; add `--allow-write` only for recipes that submit forms. If `talos` is not on the client's `PATH`, use the full path to `talos` (or `python -m talos.mcp`) as `command`. All flags: `talos mcp --help`.
 
+Listed on Glama: <https://glama.ai/mcp/servers/Talos-Browser/talosbrowser>.
+
 ## Recipes in 30 seconds
 
 ```python
