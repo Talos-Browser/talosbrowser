@@ -181,6 +181,9 @@ def test_la_cola_acotada_solo_en_el_hilo_del_stream_de_talos():
     import queue
 
     from curl_cffi.requests import session as ses
+    if not hasattr(ses, "queue"):
+        assert not th._instalar_cola_curl()
+        pytest.skip("este curl_cffi ya no usa queue.Queue en streaming: frena él solo (lo mide la prueba siguiente)")
     assert th._instalar_cola_curl()
     assert ses.queue.Queue is queue.Queue and ses.queue.Empty is queue.Empty
     vistos = []
@@ -238,7 +241,8 @@ def test_cola_de_streaming_curl_acotada(monkeypatch):
         primero = next(it)
         assert primero
         time.sleep(1.5)                              # consumidor parado: curl debería frenarse
-        assert resp.queue.qsize() <= th._COLA_MAX_TROZOS + 2
+        cola = getattr(resp, "queue", None)          # curl_cffi reciente ya no la tiene: vale la contrapresión de abajo
+        assert cola is None or cola.qsize() <= th._COLA_MAX_TROZOS + 2
         assert enviado["n"] < total // 2             # el servidor no pudo volcar todo (hay contrapresión)
         recibido = len(primero)
         for c in it:

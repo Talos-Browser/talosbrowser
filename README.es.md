@@ -8,7 +8,7 @@
 
 [![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](#instalación)
-[![Versión 0.2.1](https://img.shields.io/badge/versi%C3%B3n-0.2.1-informational.svg)](CHANGELOG.md)
+[![Versión 0.2.2](https://img.shields.io/badge/versi%C3%B3n-0.2.2-informational.svg)](CHANGELOG.md)
 [![Windows | Linux](https://img.shields.io/badge/plataforma-Windows%20%7C%20Linux-lightgrey.svg)](#instalación)
 
 [Qué hace](#qué-hace) · [Instalación](#instalación) · [Inicio rápido](#inicio-rápido) · [Recetas](#recetas-en-30-segundos) · [Uso responsable](#uso-responsable) · [Documentación](#documentación) · [English](README.md)

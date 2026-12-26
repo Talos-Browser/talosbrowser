@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "talosbrowser"
-version = "0.2.1"
+version = "0.2.2"
 description = "Browser automation for scraping and verification: JSON recipes with a deterministic runtime, an extraction ladder (optional LLM), text captcha solving, a shared browser/HTTP session and verifiable evidence."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -91,6 +91,8 @@ all = ["talosbrowser[vision,anthropic,ocr,service,detector,fast,batch,read,pdf]"
 
 [project.scripts]
 talos = "talos.cli:main"
+# Mismo nombre que el paquete: `uvx talosbrowser mcp ...` (así arman el comando los clientes de MCP).
+talosbrowser = "talos.cli:main"
 
 # Los pesos que el detector descarga en tiempo de ejecución (objectdet._weights_dir: junto al paquete si se puede
 # escribir) no viajan en ningún artefacto (yolox_s.onnx pesa 36 MB): cada instalación los baja y verifica su sha256.

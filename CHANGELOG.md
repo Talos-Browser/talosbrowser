@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-26
+
+### Fixed
+
+- **MCP:** clients that install from the official MCP registry run `uvx ... talosbrowser mcp`, but the package had no program with its own
+  name, so the server never started. The package now installs `talosbrowser` as well: the same command line as `talos`, which does not change.
+
 ## [0.2.1] - 2026-12-02
 
 ### Fixed
@@ -69,6 +76,7 @@ First public release.
   `import-profile`, `verify-evidence`, `provenance-key` and `mcp`, among others.
 - Reference of every option in `docs/opciones.md`.
 
-[Unreleased]: https://github.com/talos-browser/talosbrowser/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/talos-browser/talosbrowser/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/talos-browser/talosbrowser/releases/tag/v0.2.2
 [0.2.1]: https://github.com/talos-browser/talosbrowser/releases/tag/v0.2.1
 [0.2.0]: https://github.com/talos-browser/talosbrowser/releases/tag/v0.2.0
